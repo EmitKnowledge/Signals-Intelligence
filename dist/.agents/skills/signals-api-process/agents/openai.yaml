@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals API Process"
+  short_description: "Build secure Signals HTTP adapters"
+  default_prompt: "Use $signals-api-process to design a secure Signals HTTP endpoint that delegates reusable behavior to Core."

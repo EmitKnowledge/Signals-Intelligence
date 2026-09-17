@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals Data Access"
+  short_description: "Build Signals ports and outward adapters"
+  default_prompt: "Use $signals-data-access to implement a Core capability port and a safe outward data or provider adapter."

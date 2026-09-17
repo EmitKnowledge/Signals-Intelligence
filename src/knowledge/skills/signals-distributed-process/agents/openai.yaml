@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals Distributed Process"
+  short_description: "Build reliable Signals background flows"
+  default_prompt: "Use $signals-distributed-process to design deferred work with explicit delivery, replay, and Worker behavior."

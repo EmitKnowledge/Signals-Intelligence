@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals Code Review"
+  short_description: "Review Signals changes for correctness"
+  default_prompt: "Use $signals-code-review to review these changes for Signals correctness, architecture, security, reliability, and test coverage."

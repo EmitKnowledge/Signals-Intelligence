@@ -1,0 +1,9 @@
+[submodule "src/upstream/Signals"]
+	path = src/upstream/Signals
+	url = https://github.com/EmitKnowledge/Signals.git
+[submodule "src/upstream/Signals-Boilerplate"]
+	path = src/upstream/Signals-Boilerplate
+	url = https://github.com/EmitKnowledge/Signals-Boilerplate.git
+[submodule "src/upstream/Signals-Wiki"]
+	path = src/upstream/Signals-Wiki
+	url = https://github.com/EmitKnowledge/Signals.wiki.git

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals Feature Implementation"
+  short_description: "Implement end-to-end Signals features"
+  default_prompt: "Use $signals-implement-feature to implement this feature across the required Signals application boundaries."

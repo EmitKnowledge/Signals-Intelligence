@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bootstrap Signals Project"
+  short_description: "Create a Signals app from the official Boilerplate"
+  default_prompt: "Use $signals-bootstrap-project to create a new EMIT Signals project from the official Boilerplate."

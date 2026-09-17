@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Snapshot and verify that onboarding changed only .signals/project."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+
+
+VCS_DIRECTORIES = {".git", ".hg", ".svn"}
+
+
+def is_relative_to(path: Path, parent: Path) -> bool:
+    try:
+        path.relative_to(parent)
+        return True
+    except ValueError:
+        return False
+
+
+def file_hash(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def inventory(project_root: Path, allowed_root: Path) -> dict[str, dict[str, str | int]]:
+    result: dict[str, dict[str, str | int]] = {}
+    for current, directories, files in os.walk(project_root, followlinks=False):
+        current_path = Path(current)
+        traversable: list[str] = []
+        for name in sorted(directories):
+            path = current_path / name
+            relative = path.relative_to(project_root).as_posix()
+            if name in VCS_DIRECTORIES or is_relative_to(path.resolve(), allowed_root):
+                continue
+            if path.is_symlink():
+                result[relative] = {"kind": "symlink", "target": os.readlink(path)}
+                continue
+            traversable.append(name)
+        directories[:] = traversable
+        for name in sorted(files):
+            path = current_path / name
+            resolved = path.resolve()
+            if is_relative_to(resolved, allowed_root):
+                continue
+            relative = path.relative_to(project_root).as_posix()
+            if path.is_symlink():
+                result[relative] = {"kind": "symlink", "target": os.readlink(path)}
+            elif path.is_file():
+                stat = path.stat()
+                result[relative] = {
+                    "kind": "file",
+                    "size": stat.st_size,
+                    "sha256": file_hash(path),
+                }
+    return result
+
+
+def runtime_paths(project_root: Path, signals_root: Path) -> tuple[Path, Path]:
+    if not project_root.is_dir():
+        raise ValueError(f"Application root does not exist: {project_root}")
+    if not signals_root.is_dir():
+        raise ValueError(f"Signals runtime root does not exist: {signals_root}")
+    if not is_relative_to(signals_root, project_root):
+        raise ValueError("Signals runtime root must be within the application root")
+    project_intelligence = signals_root / ".signals" / "project"
+    if project_intelligence.is_symlink():
+        raise ValueError(f"Project Intelligence root must not be a symlink: {project_intelligence}")
+    allowed_root = project_intelligence.resolve()
+    if not is_relative_to(allowed_root, signals_root):
+        raise ValueError("Project Intelligence root must remain within the Signals runtime root")
+    return project_root, allowed_root
+
+
+def write_snapshot(args: argparse.Namespace) -> int:
+    project_root = args.project_root.expanduser().resolve()
+    signals_root = args.signals_root.expanduser().resolve()
+    output = args.output.expanduser().resolve()
+    project_root, allowed_root = runtime_paths(project_root, signals_root)
+    if is_relative_to(output, project_root):
+        raise ValueError("Snapshot output must be outside the application root")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "version": 1,
+        "project_root": str(project_root),
+        "signals_root": str(signals_root),
+        "allowed_root": str(allowed_root),
+        "files": inventory(project_root, allowed_root),
+    }
+    with output.open("x", encoding="utf-8", newline="\n") as handle:
+        json.dump(payload, handle, indent=2, sort_keys=True)
+        handle.write("\n")
+    print(f"Application guard snapshot: {output}")
+    print(f"Protected entries: {len(payload['files'])}")
+    return 0
+
+
+def verify_snapshot(args: argparse.Namespace) -> int:
+    snapshot = args.snapshot.expanduser().resolve()
+    payload = json.loads(snapshot.read_text(encoding="utf-8"))
+    if payload.get("version") != 1:
+        raise ValueError("Unsupported application guard snapshot version")
+    project_root = Path(payload["project_root"]).resolve()
+    signals_root = Path(payload["signals_root"]).resolve()
+    project_root, allowed_root = runtime_paths(project_root, signals_root)
+    if Path(payload["allowed_root"]).resolve() != allowed_root:
+        raise ValueError("Snapshot allowed root does not match the current runtime root")
+
+    before = payload["files"]
+    after = inventory(project_root, allowed_root)
+    added = sorted(after.keys() - before.keys())
+    deleted = sorted(before.keys() - after.keys())
+    modified = sorted(path for path in before.keys() & after.keys() if before[path] != after[path])
+
+    if not (added or deleted or modified):
+        print("Application read-only guard: PASS")
+        print("Changes outside .signals/project: 0")
+        return 0
+
+    print("Application read-only guard: FAIL")
+    for label, paths in (("ADDED", added), ("DELETED", deleted), ("MODIFIED", modified)):
+        for path in paths:
+            print(f"{label}: {path}")
+    return 1
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    snapshot = subparsers.add_parser("snapshot")
+    snapshot.add_argument("--project-root", required=True, type=Path)
+    snapshot.add_argument("--signals-root", required=True, type=Path)
+    snapshot.add_argument("--output", required=True, type=Path)
+    snapshot.set_defaults(handler=write_snapshot)
+
+    verify = subparsers.add_parser("verify")
+    verify.add_argument("--snapshot", required=True, type=Path)
+    verify.set_defaults(handler=verify_snapshot)
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    return args.handler(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals External Integration"
+  short_description: "Build safe Signals external integrations"
+  default_prompt: "Use $signals-external-integration to integrate this Signals application with an external system while preserving its architecture."

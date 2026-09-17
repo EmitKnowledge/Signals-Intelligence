@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals Recurring Process"
+  short_description: "Build recoverable Signals scheduled work"
+  default_prompt: "Use $signals-recurring-process to implement recoverable scheduled work with explicit overlap and lifecycle behavior."

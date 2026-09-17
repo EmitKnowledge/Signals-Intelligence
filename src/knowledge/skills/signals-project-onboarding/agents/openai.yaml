@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Onboarding"
+  short_description: "Document an existing Signals project safely"
+  default_prompt: "Use $signals-project-onboarding to inspect this existing Signals project in read-only mode and generate or refresh its Project Intelligence."

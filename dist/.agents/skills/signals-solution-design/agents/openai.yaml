@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals Solution Design"
+  short_description: "Create evidence-backed Signals designs"
+  default_prompt: "Use $signals-solution-design to create an implementation-ready, evidence-backed solution design for this clarified ticket."

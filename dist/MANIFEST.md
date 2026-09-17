@@ -1,0 +1,22 @@
+# Distribution manifest
+
+| Component | Purpose |
+|---|---|
+| `AGENTS.md` | Primary Codex instruction entry point for a Signals application. |
+| `README.md` | Developer installation and usage guide. |
+| `PROMPT-EXAMPLES.md` | Practical task, bug, ticket, review, and testing prompts. |
+| `VERSION` | Semantic version of this knowledge package. |
+| `MANIFEST.md` | Package contents and purpose. |
+| `.agents/skills/` | Reusable procedural workflows for requirement analysis and clarification, read-only onboarding, evidence-backed solution design, Boilerplate-based project bootstrap, implementation, process families, validation, authorization, data access, external integrations, testing, and review. |
+| `.signals/docs/framework/` | Self-contained Signals framework behavior needed for normal application development. |
+| `.signals/docs/architecture/` | Canonical solution structure, dependency, placement, startup, compatibility, reliability, naming, and testing rules. |
+| `.signals/docs/agent/` | Decision tree, implementation workflow, search-before-create policy, anti-patterns, precedence, and definition of done. |
+| `.signals/docs/patterns/` | Approved canonical and acceptable implementation pattern cards. |
+| `.signals/docs/references/` | Self-contained canonical-example index and conceptual legacy-pattern guide. |
+| `.signals/examples/` | Small curated code examples with no dependency on another application. |
+| `.signals/templates/` | Templates for project-level and nested Codex instructions. |
+| `.signals/metadata/` | Knowledge version and authoritative source provenance. |
+
+The `signals-project-onboarding` Skill creates `.signals/project/` only at runtime inside the application being analyzed. The distribution does not contain pre-generated application facts.
+
+Internal analysis, production snapshots, evaluation material, upstream repositories, and build utilities are intentionally excluded.

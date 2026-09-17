@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals Validation"
+  short_description: "Place and verify Signals validation rules"
+  default_prompt: "Use $signals-validation to place this rule at the correct boundary and verify its failure behavior."

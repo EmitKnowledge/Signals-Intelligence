@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals Business Process"
+  short_description: "Build reusable Signals Core processes"
+  default_prompt: "Use $signals-business-process to implement a reusable Core use case with explicit lifecycle and fault handling."

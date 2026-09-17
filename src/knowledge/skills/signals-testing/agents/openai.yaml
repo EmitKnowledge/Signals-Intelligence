@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals Testing"
+  short_description: "Design reliable layered Signals tests"
+  default_prompt: "Use $signals-testing to design and run boundary-aligned tests for this Signals change."

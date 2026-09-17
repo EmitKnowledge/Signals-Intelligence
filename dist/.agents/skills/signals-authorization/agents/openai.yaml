@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals Authorization"
+  short_description: "Secure Signals trust boundaries"
+  default_prompt: "Use $signals-authorization to implement and verify authorization at every callable Signals trust boundary."

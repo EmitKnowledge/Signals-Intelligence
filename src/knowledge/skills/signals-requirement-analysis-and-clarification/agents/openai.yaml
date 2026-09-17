@@ -1,0 +1,4 @@
+interface:
+  display_name: "Signals Requirement Analysis"
+  short_description: "Investigate and clarify requirements first"
+  default_prompt: "Use $signals-requirement-analysis-and-clarification to investigate this requirement, surface evidence-backed ambiguities, and clarify it before solution design."

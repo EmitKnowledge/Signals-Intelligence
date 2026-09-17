@@ -1,0 +1,310 @@
+# Signals skills usage guide
+
+This guide covers the primary Signals project lifecycle skills. Invoke a skill by writing its exact name with a `$` prefix in your prompt.
+
+```text
+Use $signals-testing to add boundary-aligned tests for the CreateCustomer feature.
+```
+
+Skills can inspect the current workspace automatically, but prompts work best when they include the target repository, requested outcome, scope, acceptance criteria, and known constraints. Never include credentials or secret values.
+
+## Recommended workflow
+
+| Situation | Skill |
+|---|---|
+| Create a new Signals application | `$signals-bootstrap-project` |
+| Document an existing application | `$signals-project-onboarding` |
+| Investigate and clarify a requirement before design | `$signals-requirement-analysis-and-clarification` |
+| Produce a technical design from agreed requirements | `$signals-solution-design` |
+| Implement an approved feature or cross-layer change | `$signals-implement-feature` |
+| Add, run, or diagnose tests | `$signals-testing` |
+| Review code or a proposed design | `$signals-code-review` |
+| Integrate an external service or provider | `$signals-external-integration` |
+
+For an established project, the usual sequence is:
+
+```text
+$signals-project-onboarding
+    -> $signals-requirement-analysis-and-clarification
+    -> $signals-solution-design
+    -> $signals-implement-feature
+    -> $signals-testing
+    -> $signals-code-review
+```
+
+Use `$signals-external-integration` alongside solution design or implementation whenever the change crosses an external-system boundary.
+
+## `$signals-bootstrap-project`
+
+Use this skill to create a new Signals solution from the pinned official Boilerplate. Do not use it to add a feature to an established application.
+
+Provide:
+
+- Destination repository or directory.
+- Application name, root namespace, and display name.
+- Required hosts: Web, Worker, and/or Migrator.
+- Target .NET and Signals version.
+- Database, authentication, DI, messaging, scheduler, cache, and logging choices.
+- Sample features to retain, adapt, or remove.
+- Deployment topology and approved secret-management mechanism.
+
+Example:
+
+```text
+Use $signals-bootstrap-project to create a new EMIT Signals application.
+
+Destination: /path/to/Acme.Billing
+Application name: Acme Billing
+Root namespace: Acme.Billing
+Hosts: Web, Worker, Migrator
+Target: the Signals and .NET versions pinned by this knowledge package
+Database: SQL Server
+Authentication: existing company OpenID Connect provider
+Sample functionality: remove the Example integration; retain Users only if required by authentication
+Secrets: use the repository's local user-secrets and deployment secret store
+
+Build and test the renamed baseline, then report remaining provider and deployment decisions.
+```
+
+Expected result: a safely renamed and sanitized solution, selected hosts, intentional provider configuration, baseline verification, and a handoff listing unresolved decisions. The skill refuses to overlay an existing application.
+
+## `$signals-project-onboarding`
+
+Use this skill to inspect an existing application and create or refresh evidence-backed Project Intelligence under `.signals/project/`.
+
+The application is treated as read-only evidence. The skill must not implement features, fix code, run mutating project commands, or write outside `.signals/project/`.
+
+Provide:
+
+- The application or repository root.
+- Any relevant repository boundaries when multiple repositories are involved.
+- Available local requirements, ADRs, or history to include in discovery.
+- Any known human-authored overrides under `.signals/project/overrides/`.
+
+Example:
+
+```text
+Use $signals-project-onboarding to inspect this existing Signals solution and create or refresh its Project Intelligence.
+
+Application root: /path/to/Acme.Billing
+Scope: all projects in the solution and their deployment hosts
+History: use locally available Git history, ADRs, and requirements
+
+Do not modify application code. Preserve every human override and report conflicts or knowledge gaps.
+```
+
+Expected result: architecture, domain, engineering, requirements, history, conflict, and onboarding-status files beneath `.signals/project/`, normally ending at `READY_FOR_CERTIFICATION`. Onboarding does not certify the generated intelligence.
+
+## `$signals-requirement-analysis-and-clarification`
+
+Use this skill to investigate and clarify a user story, bug, task, feature request, investigation, change request, or loosely written requirement before solution design or implementation planning.
+
+The skill reconstructs current behavior from repository evidence before asking questions. It does not edit files, design the solution, create implementation tasks, or write code. You may provide a structured ticket or informal prose; reformatting the request first is unnecessary.
+
+Provide:
+
+- The original requirement, ticket, or problem statement.
+- Any acceptance criteria, exclusions, and confirmed product decisions.
+- The target repository or application when it is not the current workspace.
+- Known actors, ownership rules, workflows, and compatibility constraints.
+- Relevant supporting documents or issue references that are locally available.
+
+Example:
+
+```text
+Use $signals-requirement-analysis-and-clarification to investigate and clarify this requirement before solution design.
+
+Ticket: BILL-142 — Cancel a pending invoice
+
+Users need to cancel invoices that were created by mistake. A cancelled invoice must not be paid, and the existing invoice API must remain compatible.
+
+Known acceptance criteria:
+- The operation must be auditable.
+- Existing clients must continue to work.
+
+Inspect the repository before asking questions. Reconstruct the existing invoice lifecycle, authorization, validation, persistence, payment flow, public contracts, and tests. Identify contradictions and ask only material unresolved questions.
+```
+
+Expected result:
+
+- A capability breakdown and status matrix using `EXISTS`, `PARTIALLY EXISTS`, `DOES NOT EXIST`, or `UNCLEAR`.
+- Evidence-backed current behavior, execution flow, constraints, similar implementations, risks, contradictions, and impact areas.
+- Prioritized clarification questions marked `BLOCKING`, `IMPORTANT`, or `OPTIONAL`.
+- A readiness status of `NOT READY`, `PARTIALLY READY`, or `READY FOR IMPLEMENTATION PLANNING` after every round.
+- When ready, a structured `Clarified Requirement` containing functional, authorization, validation, business, data, failure, integration, compatibility, and technical requirements for direct handoff to `$signals-solution-design`.
+
+Continue in the same task when answering questions so the skill can preserve confirmed decisions and avoid repeating resolved issues.
+
+## `$signals-solution-design`
+
+Use this skill to turn a clarified ticket and agreed business requirements into an implementation-ready, repository-evidenced technical design. It produces design and executable tasks only; it does not implement the feature or discover business requirements.
+
+The prompt must include both ticket details and a numbered `Business requirements covered` list.
+
+Example:
+
+```text
+Use $signals-solution-design to create an implementation-ready design for this repository.
+
+## Ticket details
+
+- Ticket ID: BILL-142
+- Ticket Title: Cancel a pending invoice
+- Ticket Type: Feature
+- Description: Allow an authorized account owner to cancel an invoice before payment processing begins.
+
+## Business requirements covered
+
+1. An account owner can cancel an invoice in Pending state.
+2. A cancelled invoice cannot be submitted for payment.
+3. Existing invoice API contracts must remain backward compatible.
+4. Every successful and rejected cancellation must be auditable.
+```
+
+Expected result: an evidence-backed current-state analysis, proposed architectural delta, affected components, target data flow, traceability from each `BR-n` to tests and implementation tasks, compatibility analysis, risks, and open questions.
+
+## `$signals-implement-feature`
+
+Use this skill to implement an end-to-end feature, cross-layer bug fix, or refactor that may affect Web, Core, contracts, repositories or integrations, hosts, and tests.
+
+Provide:
+
+- The requested behavior and acceptance criteria.
+- The entry trigger, actors, tenants, and authorization expectations.
+- Business invariants and expected faults.
+- Compatibility constraints.
+- Affected hosts and deployment topology.
+- Reliability expectations for transactions, retries, idempotency, background work, or overlap.
+- An approved Solution Design when one exists.
+
+Example:
+
+```text
+Use $signals-implement-feature to implement the approved BILL-142 Solution Design.
+
+Acceptance criteria:
+- Only the account owner or Billing Administrator can cancel an invoice.
+- Cancellation is allowed only while the invoice is Pending.
+- Payment submission must reject cancelled invoices with the approved typed fault.
+- Preserve the existing route and serialized response contract.
+- Add all required Domain, process, repository, Web, startup, and architecture tests.
+
+Run focused verification and report every changed boundary, command result, and unresolved decision.
+```
+
+Expected result: the smallest coherent implementation across every required boundary, with explicit validation, authorization, failure, consistency, compatibility, host-discovery, and test behavior.
+
+## `$signals-testing`
+
+Use this skill to design, add, run, diagnose, or review Signals tests. It selects test layers from the behavior and boundaries being changed.
+
+Provide:
+
+- Changed behavior and affected boundaries.
+- Important risks, invariants, and expected faults.
+- Signals version and host graph.
+- Existing test framework and relevant test projects.
+- Available isolated database, stub, broker, or scheduler resources.
+- Whether Codex should only diagnose tests or may modify them.
+
+Example:
+
+```text
+Use $signals-testing to add and run the missing tests for invoice cancellation.
+
+Cover:
+- Domain state transition rules.
+- Authorization and every validation fault.
+- Mediated process lifecycle and child-fault propagation.
+- Repository commit, rollback, and concurrency behavior.
+- HTTP route, method, binding, trusted actor mapping, and fault response.
+- Host discovery and architecture constraints.
+
+Use isolated resources, avoid unbounded sleeps, and report skipped infrastructure-dependent tests.
+```
+
+Expected result: deterministic tests at the lowest adequate layers, plus integration or contract tests for every real changed boundary. A direct lifecycle-method test is not accepted as the only proof of mediated behavior.
+
+## `$signals-code-review`
+
+Use this skill for an evidence-backed review of code, a design, a branch, a diff, or a pull request. It is review-only unless the prompt explicitly authorizes fixes.
+
+Provide:
+
+- The review scope: files, branch, diff, commit range, or design.
+- Intended behavior and acceptance criteria.
+- Target Signals version.
+- Affected hosts and operational constraints.
+- Available build and test results.
+
+Example:
+
+```text
+Use $signals-code-review to review the current branch for BILL-142.
+
+Review scope: all changes relative to the main branch
+Intent: implement authorized invoice cancellation without breaking existing API contracts
+Target: the Signals version installed by this repository
+
+Check architecture, security, validation, fault propagation, data access, transactions, host discovery, compatibility, and test coverage. Do not modify files. Report only actionable, risk-ranked findings with exact evidence and the smallest safe correction.
+```
+
+Expected result: findings ordered by severity, each tied to a precise location, failure scenario, violated Signals rule, and recommended correction. If no findings exist, the result states that explicitly and identifies residual test risks.
+
+To request fixes after reviewing:
+
+```text
+Use $signals-code-review to review the current branch. After reporting the findings, fix only confirmed P1 and P2 findings, run the relevant tests, and summarize the changes.
+```
+
+## `$signals-external-integration`
+
+Use this skill whenever a Signals application communicates with an external API, SaaS platform, database, message broker, device, SDK, webhook, callback, identity provider, payment provider, email provider, or other external system.
+
+Provide:
+
+- External system and business capability.
+- Direction: outbound, inbound, or bidirectional.
+- Trigger: synchronous request, message, webhook, schedule, file, or device event.
+- Source of truth and identifier ownership.
+- Protocol/API/SDK version and available documentation.
+- Authentication mechanism and approved secret source—never secret values.
+- Success, partial-success, unavailable-provider, and ambiguous-outcome behavior.
+- Timeout, retry, idempotency, duplicate, and reconciliation expectations.
+- Affected hosts and deployment topology.
+
+Example:
+
+```text
+Use $signals-external-integration to integrate this application with Stripe payment notifications.
+
+Direction: inbound webhook
+Business capability: apply confirmed payment events to the existing invoice workflow
+Source of truth: Stripe owns the payment event; Signals owns invoice state
+Authentication: verify Stripe signatures using a deployment-supplied secret
+Reliability: define duplicate-event, acknowledgement, retry, and ambiguous-failure behavior before implementing side effects
+Compatibility: preserve the existing invoice API and process identities
+
+Inspect the repository first. Design the Core capability contract, Stripe adapter, transport-to-Core flow, configuration, host registration, telemetry, and local-stub tests. Do not expose Stripe wire models or exceptions to Core.
+```
+
+Expected result: a provider-neutral Core contract, a dedicated outward adapter, correct process orchestration, typed configuration, safe error translation and telemetry, explicit reliability semantics, host wiring, and boundary-aligned tests.
+
+This skill can be combined with feature implementation:
+
+```text
+Use $signals-external-integration and $signals-implement-feature to implement the approved Stripe webhook design across Web, Core, the Stripe adapter, host configuration, and tests.
+```
+
+## Combined lifecycle example
+
+```text
+1. Use $signals-project-onboarding to document this existing application without changing its code.
+2. Use $signals-requirement-analysis-and-clarification to investigate the request and resolve blocking ambiguities.
+3. Use $signals-solution-design with the resulting clarified requirement and numbered business requirements.
+4. After design approval, use $signals-implement-feature and any applicable specialist skill such as $signals-external-integration.
+5. Use $signals-testing to close coverage across every changed boundary.
+6. Use $signals-code-review to perform a final evidence-backed review without modifying files.
+```
+
+Keep requirement decisions, design approval, implementation authorization, external-system decisions, and review/fix authorization explicit. Calling one skill does not automatically authorize the next lifecycle stage.

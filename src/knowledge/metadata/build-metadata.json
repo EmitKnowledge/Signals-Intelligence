@@ -1,0 +1,9 @@
+{
+  "knowledge_version": "2.0.0",
+  "signals_framework_version": "4.0.x (Core 4.0.0; Signals.Core.Web 4.0.1)",
+  "dotnet_target": "net10.0",
+  "signals_source_commit": "fc656e85364975ec02df0706f46a5965cea4bc6a",
+  "signals_wiki_commit": "f1c5f538c2368f184b0a5f16ead3792176febcb4",
+  "signals_boilerplate_commit": "f578caa3c3c85563ca95857aa1c5a53c9f1beae1",
+  "knowledge_build_date": "2026-09-16"
+}
