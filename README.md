@@ -248,8 +248,8 @@ Do not copy `dist/` as a nested directory. If the target already has `AGENTS.md`
 │   │   ├── templates/      # Project and nested AGENTS.md templates
 │   │   ├── metadata/       # Version and upstream provenance
 │   │   └── package/        # Files emitted at the package root
-│   ├── upstream/           # Source material used to maintain the knowledge base
-│   └── production/         # Internal evidence; never emitted into dist
+│   ├── upstream/           # Source material used to maintain the knowledge base([Signals](https://github.com/EmitKnowledge/Signals), [Signals Boilerplate](https://github.com/EmitKnowledge/Signals-Boilerplate), [Signals Wiki](https://github.com/EmitKnowledge/Signals/wiki)
+│   └── production/         # Training on exisiting projects, structured: Project-A, Project-B, Project-C...Project-Z
 ├── scripts/                # Build and validation utilities
 └── dist/                   # Generated, deployable package
 ```
