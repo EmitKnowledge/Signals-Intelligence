@@ -12,12 +12,38 @@ Analyze and clarify this requirement before solution design:
 Use the $signals-requirement-analysis-and-clarification skill. Inspect the repository before asking questions, cite every material current-state finding, identify existing behavior and constraints, and ask only questions that require human judgment. Do not implement the change or produce an implementation plan.
 ```
 
+## Trace or document an existing backend
+
+```text
+Use $signals-backend-onboarding to trace the scheduled synchronization job and its dependencies. Return evidence without writing files.
+```
+
+```text
+Use $signals-backend-onboarding to refresh only the backend notes. Verify API and worker ownership and report unresolved contracts.
+```
+
+## Review frontend changes
+
+```text
+Use $signals-frontend-code-review to review the working-tree changes to the order editor. Trace save, validation and conflict recovery. Separate verified defects from missing coverage. Do not change files.
+```
+
+## Trace or document an existing frontend
+
+```text
+Use $signals-frontend-onboarding to identify which host handles a direct visit to /orders and which component controls navigation. Return evidence without writing files.
+```
+
+```text
+Use $signals-frontend-onboarding to refresh only frontend project notes. Map each frontend application and any separately built widgets. Report conflicts, runtime evidence gaps and the guard result.
+```
+
 ## Onboard an Existing Project
 
 ```text
 Onboard this existing project for Signals Intelligence.
 
-Use the $signals-project-onboarding skill.
+Use the $signals-project-onboarding skill. Discover the active hosts and frontend applications, apply the relevant onboarding workflows and consolidate their evidence.
 
 Analyze the project in read-only mode.
 

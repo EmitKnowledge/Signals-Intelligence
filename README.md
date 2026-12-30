@@ -25,7 +25,8 @@ The result is more reproducible engineering behavior: less guesswork, smaller co
 - Architecture rules for ownership, dependencies, placement, startup, naming, reliability, compatibility, and testing.
 - A search-before-create workflow, source-precedence rules, an implementation decision tree, anti-patterns, and a definition of done.
 - Approved pattern cards and focused examples for common application shapes.
-- Fifteen procedural Codex skills covering the development lifecycle and specialist concerns.
+- Eighteen procedural Codex skills covering the development lifecycle and specialist concerns.
+- A [frontend workflow](src/knowledge/docs/frontend/workflow.md) and [frontend guardrails](src/knowledge/docs/frontend/guardrails.md) for identifying route ownership, coordinating API changes and verifying user interactions.
 - A guarded project-bootstrap workflow based on a pinned Signals Boilerplate revision.
 - Build validation for structure, internal links, skill dependencies, leaked workspace paths, likely secrets, and isolated installability.
 
@@ -67,12 +68,15 @@ Use $signals-testing to add boundary-aligned tests for the CreateCustomer featur
 | Skill | Use it for |
 |---|---|
 | `$signals-bootstrap-project` | Create a new application from the pinned official Signals Boilerplate. |
-| `$signals-project-onboarding` | Inspect an established application without changing its code and generate Project Intelligence under `.signals/project/`. |
+| `$signals-project-onboarding` | Discover the applications, apply the relevant backend and frontend workflows and consolidate Project Intelligence under `.signals/project/`. |
+| `$signals-backend-onboarding` | Trace hosts, processes and data ownership or refresh only `.signals/project/backend/`. |
+| `$signals-frontend-onboarding` | Trace frontend routes, UI and API owners without writes, or refresh only frontend knowledge under `.signals/project/frontend/`. |
 | `$signals-requirement-analysis-and-clarification` | Reconstruct current behavior, identify constraints and contradictions, and clarify a request before technical design. |
 | `$signals-solution-design` | Turn agreed, numbered business requirements into an implementation-ready, repository-evidenced technical design. |
 | `$signals-implement-feature` | Implement an end-to-end change across Web, Core, contracts, adapters, hosts, and tests. |
 | `$signals-testing` | Design, add, run, diagnose, or review tests at the required Domain, process, adapter, HTTP, Worker, startup, and architecture boundaries. |
 | `$signals-code-review` | Perform a risk-ranked review of correctness, architecture, security, reliability, compatibility, and coverage. |
+| `$signals-frontend-code-review` | Review frontend behavior, accessibility and API compatibility. Separate actionable regressions from verification gaps. |
 
 ### Specialist skills
 

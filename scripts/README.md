@@ -20,6 +20,8 @@ Validation checks required files, all relative Markdown targets, root-relative p
 
 ## Source maintenance
 
+After rebuilding, run `python -B scripts/test_onboarding_guard.py` to check backend-only, frontend-only and full-project boundaries, including older snapshots and preservation of specialist notes.
+
 - Update `src/knowledge/package/VERSION` and `src/knowledge/metadata/build-metadata.json` together for a knowledge release.
 - Update analysed commits and the build date when upstream evidence changes.
 - Keep candidate patterns, audits, inventories, and human-review notes outside the runtime mappings.

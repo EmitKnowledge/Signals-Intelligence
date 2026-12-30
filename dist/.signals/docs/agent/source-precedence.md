@@ -28,6 +28,12 @@ Current-project code remains the primary source for reuse, callers, compatibilit
 
 The architecture rule is ownership and dependency direction, not numeric folders. Do not create empty layers or perform cosmetic mass moves merely to resemble the layout.
 
+## Frontend evidence
+
+Use the [frontend workflow](../frontend/workflow.md) to identify the owner of the specific interaction. Verify framework behavior against the installed version and active configuration. Route registration, build inputs and the running host determine which implementation serves a URL. A dependency in a manifest alone cannot establish that.
+
+Treat project notes as leads when they conflict with current code. Preserve explicit human decisions and report any difference between intended and observed behavior. A starter layout or example supplies a possible implementation only where its assumptions hold.
+
 ## Conflict handling
 
 - Runtime fact conflicts with guidance: obey verified runtime behavior and document the constraint.

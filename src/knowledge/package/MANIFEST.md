@@ -9,6 +9,7 @@
 | `MANIFEST.md` | Package contents and purpose. |
 | `.agents/skills/` | Reusable procedural workflows for requirement analysis and clarification, read-only onboarding, evidence-backed solution design, Boilerplate-based project bootstrap, implementation, process families, validation, authorization, data access, external integrations, testing, and review. |
 | `.signals/docs/framework/` | Self-contained Signals framework behavior needed for normal application development. |
+| `.signals/docs/frontend/` | [Frontend workflow](../docs/frontend/workflow.md) and [guardrails](../docs/frontend/guardrails.md) for frontend changes, [code review](../skills/signals-frontend-code-review/SKILL.md) and shared API work. |
 | `.signals/docs/architecture/` | Canonical solution structure, dependency, placement, startup, compatibility, reliability, naming, and testing rules. |
 | `.signals/docs/agent/` | Decision tree, implementation workflow, search-before-create policy, anti-patterns, precedence, and definition of done. |
 | `.signals/docs/patterns/` | Approved canonical and acceptable implementation pattern cards. |
@@ -17,6 +18,6 @@
 | `.signals/templates/` | Templates for project-level and nested Codex instructions. |
 | `.signals/metadata/` | Knowledge version and authoritative source provenance. |
 
-The `signals-project-onboarding` Skill creates `.signals/project/` only at runtime inside the application being analyzed. The distribution does not contain pre-generated application facts.
+Full project onboarding creates `.signals/project/` at runtime and coordinates the applicable specialists. [Backend onboarding](../skills/signals-backend-onboarding/SKILL.md) and [frontend onboarding](../skills/signals-frontend-onboarding/SKILL.md) can also inspect without writes or refresh only their respective subdirectories. The distribution does not contain pre-generated application facts.
 
 Internal analysis, production snapshots, evaluation material, upstream repositories, and build utilities are intentionally excluded.

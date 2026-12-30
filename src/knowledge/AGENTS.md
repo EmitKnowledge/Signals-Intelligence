@@ -36,9 +36,15 @@ Resolve nuances and conflicts with [agent/source-precedence.md](agent/source-pre
 
 ## Required workflow
 
+For a frontend diff, use [frontend code review](skills/signals-frontend-code-review/SKILL.md). For a full-stack review, combine it with [Signals code review](skills/signals-code-review/SKILL.md) and report shared contract defects once. Review alone leaves files and project notes unchanged.
+
+For frontend changes, start with the [frontend workflow](docs/frontend/workflow.md) and apply the [frontend guardrails](docs/frontend/guardrails.md). Trace the affected screen before choosing stack guidance. For a shared API change, use one contract and acceptance checklist across the frontend and backend. Skip frontend discovery for backend-only tasks that leave the UI and its contracts unchanged.
+
+For a scoped investigation or refresh, use [backend onboarding](skills/signals-backend-onboarding/SKILL.md) or [frontend onboarding](skills/signals-frontend-onboarding/SKILL.md) directly. Keep discovery temporary unless the task includes onboarding or refreshing project knowledge. Apply the implementation steps below only to authorized changes.
+
 For a brand-new application, use [`signals-bootstrap-project`](skills/signals-bootstrap-project/SKILL.md) to materialize the pinned official Boilerplate before applying the workflow below.
 
-For an established application, use [`signals-project-onboarding`](skills/signals-project-onboarding/SKILL.md) when asked to onboard it or refresh its Project Intelligence. That workflow treats application code as read-only evidence and writes only under **.signals/project/**; it does not implement the current task or certify the generated intelligence.
+For whole-project onboarding or refresh, use [`signals-project-onboarding`](skills/signals-project-onboarding/SKILL.md). It selects the applicable backend and frontend workflows, combines their evidence and owns the project-wide guard and status. All onboarding treats application code as read-only evidence and leaves implementation and certification outside the task.
 
 1. Establish the exact Signals package cohort and apply the [version compatibility gate](docs/architecture/signals-version-compatibility.md); then identify the entry point, affected hosts, trust boundary, compatibility surface, and business invariant.
 2. Follow [agent/decision-tree.md](agent/decision-tree.md).
@@ -66,6 +72,9 @@ A change is incomplete until ownership/dependencies, security/validation, fault 
 | Resolve conflicting evidence | [source precedence](agent/source-precedence.md) |
 | Place projects/types/dependencies | [canonical structure](docs/architecture/canonical-solution-structure.md), [layer responsibilities](docs/architecture/layer-responsibilities.md), [dependency rules](docs/architecture/dependency-rules.md) |
 | Onboard or refresh knowledge for an existing application | [`signals-project-onboarding`](skills/signals-project-onboarding/SKILL.md) |
+| Trace backend ownership or refresh backend notes only | [`signals-backend-onboarding`](skills/signals-backend-onboarding/SKILL.md) |
+| Trace frontend ownership or refresh frontend notes only | [`signals-frontend-onboarding`](skills/signals-frontend-onboarding/SKILL.md) |
+| Review a frontend change or the UI portion of a full-stack diff | [`signals-frontend-code-review`](skills/signals-frontend-code-review/SKILL.md) |
 | Bootstrap a new application | [`signals-bootstrap-project`](skills/signals-bootstrap-project/SKILL.md) |
 | Implement a feature | [feature placement](docs/architecture/feature-placement.md), [pattern index](patterns/index.md), [`signals-implement-feature`](skills/signals-implement-feature/SKILL.md) |
 | Design a feature from clarified requirements without implementing it | [`signals-solution-design`](skills/signals-solution-design/SKILL.md) |

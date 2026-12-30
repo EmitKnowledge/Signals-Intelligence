@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Onboarding"
+  short_description: "Map frontend routes and their owners"
+  default_prompt: "Use $signals-frontend-onboarding to map the frontend modules and their owners, refresh only frontend notes and report evidence gaps and guard results."

@@ -41,6 +41,11 @@ A Signals change is done only when every applicable item below is satisfied or e
 - Signals static-state suites are non-parallel or process-isolated; test data/resources are isolated and cleaned up.
 - Focused tests, relevant builds, and required broader suites pass; no placeholder, commented, or unconditional-success test is counted as coverage.
 
+## Frontend changes
+
+- Trace each affected user action to the changed code and check the [applicable frontend scenarios](../docs/frontend/guardrails.md#verification).
+- For a changed public contract, pair frontend evidence with server checks against the same inputs and outcomes. Record blocked checks and the behavior that remains unverified.
+
 ## Handoff
 
 - The change summary states the selected construct/pattern, affected layers, and tests run.

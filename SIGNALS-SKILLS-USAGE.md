@@ -14,11 +14,14 @@ Skills can inspect the current workspace automatically, but prompts work best wh
 |---|---|
 | Create a new Signals application | `$signals-bootstrap-project` |
 | Document an existing application | `$signals-project-onboarding` |
+| Identify backend owners or refresh backend notes | `$signals-backend-onboarding` |
+| Identify frontend route owners or refresh frontend notes | `$signals-frontend-onboarding` |
 | Investigate and clarify a requirement before design | `$signals-requirement-analysis-and-clarification` |
 | Produce a technical design from agreed requirements | `$signals-solution-design` |
 | Implement an approved feature or cross-layer change | `$signals-implement-feature` |
 | Add, run, or diagnose tests | `$signals-testing` |
 | Review code or a proposed design | `$signals-code-review` |
+| Review a frontend diff or user interaction | `$signals-frontend-code-review` |
 | Integrate an external service or provider | `$signals-external-integration` |
 
 For an established project, the usual sequence is:
@@ -68,7 +71,35 @@ Build and test the renamed baseline, then report remaining provider and deployme
 
 Expected result: a safely renamed and sanitized solution, selected hosts, intentional provider configuration, baseline verification, and a handoff listing unresolved decisions. The skill refuses to overlay an existing application.
 
+## `$signals-backend-onboarding`
+
+Use inspection to answer an ownership question without saving files. A backend-only refresh writes under `.signals/project/backend/` and preserves frontend and shared notes.
+
+```text
+Use $signals-backend-onboarding to trace order submission from API to worker. Return evidence in chat only.
+```
+
+```text
+Use $signals-backend-onboarding to refresh backend notes for the order worker. Report delivery assumptions, verification gaps and the guard result.
+```
+
+## `$signals-frontend-onboarding`
+
+Use inspection for an ownership question. Request a refresh to persist findings. Full application onboarding remains a separate workflow.
+
+```text
+Use $signals-frontend-onboarding to trace /orders from the serving host to the UI, state and API. Return evidence in chat only.
+```
+
+```text
+Use $signals-frontend-onboarding to refresh the frontend notes for the order editor. Preserve other surfaces and report the guard result.
+```
+
+Expect cited owners, unresolved conflicts and unverified runtime behavior. The frontend guard checks file changes outside `.signals/project/frontend/` and leaves project certification to a separate review.
+
 ## `$signals-project-onboarding`
+
+One invocation covers the whole application. The workflow selects backend, frontend or both from the active implementations and reports skipped areas. For a partial refresh, use the corresponding specialist directly.
 
 Use this skill to inspect an existing application and create or refresh evidence-backed Project Intelligence under `.signals/project/`.
 
@@ -224,6 +255,18 @@ Use isolated resources, avoid unbounded sleeps, and report skipped infrastructur
 ```
 
 Expected result: deterministic tests at the lowest adequate layers, plus integration or contract tests for every real changed boundary. A direct lifecycle-method test is not accepted as the only proof of mediated behavior.
+
+## `$signals-frontend-code-review`
+
+Identify the diff or user flow, intended behavior and available evidence. The review follows the affected interaction and expands to other consumers when shared behavior changes. Each finding includes severity, category, location, trigger, evidence, impact, correction and a regression check. Missing evidence and unresolved decisions appear separately.
+
+```text
+Use $signals-frontend-code-review to review the changes to the search dialog. Check keyboard dismissal and late responses when the user switches records. Return findings only.
+```
+
+```text
+Review the changes to the order editor and save endpoint with $signals-frontend-code-review and $signals-code-review. Compare the submitted payload and conflict handling. Report each issue once without editing files.
+```
 
 ## `$signals-code-review`
 

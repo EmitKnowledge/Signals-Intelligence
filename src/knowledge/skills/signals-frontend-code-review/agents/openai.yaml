@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Code Review"
+  short_description: "Review frontend changes for user-facing regressions"
+  default_prompt: "Use $signals-frontend-code-review to review the current frontend diff without edits. Rank supported findings by impact and list verification gaps separately."

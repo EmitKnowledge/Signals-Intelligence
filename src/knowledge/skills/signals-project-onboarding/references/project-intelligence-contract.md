@@ -1,6 +1,6 @@
 # Project Intelligence contract
 
-Use this contract while running every onboarding or refresh. Paths are relative to the verified Signals runtime root.
+Use this contract for whole-project onboarding or refresh. Paths are relative to the verified Signals runtime root.
 
 ## Contents
 
@@ -54,6 +54,12 @@ Use this contract while running every onboarding or refresh. Paths are relative 
 ```
 
 Do not pre-populate this tree with application facts in the Signals framework package. The onboarding initializer materializes it only inside the installed application.
+
+## Conditional specialist notes
+
+Add `backend/OVERVIEW.md` for verified backend implementations and `frontend/OVERVIEW.md` for verified frontend implementations under the project directory. Include additional host or surface notes only when useful. The initializer creates neither directory. A specialist can create its own notes before full onboarding, so the presence of one folder does not establish project readiness.
+
+During full onboarding the parent owns all writes, links active overviews from the project index and consolidates conflicts, evidence gaps and status. A standalone refresh changes only its own subtree. Report cross-layer discrepancies there and in the handoff. Preserve shared records, sibling knowledge, overrides and certification. Treat prior project status as historical if new evidence contradicts it.
 
 ## File responsibilities
 
@@ -179,6 +185,8 @@ project_overrides:
 Infer the name and root only when reliable. Do not invent a business description. Preserve unknown/custom keys during refresh. Change only affected values and never reorder valid configuration gratuitously.
 
 ## Evidence and confidence
+
+Follow the [working-tree evidence procedure](evidence-freshness.md). Confidence describes support for a conclusion. Local state describes where the evidence exists. High confidence in an untracked implementation is compatible with unknown deployment status.
 
 Important architectural, domain, workflow, rule, convention, integration, legacy, and historical conclusions require evidence. Prefer paths relative to the application root.
 

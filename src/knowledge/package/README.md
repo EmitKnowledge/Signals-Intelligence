@@ -4,6 +4,8 @@
 
 A Codex knowledge and development-policy package for implementing functionality in projects built with EMIT Signals. It contains runtime guidance, approved architecture and patterns, procedural Skills, curated examples, and completion checks. It does not contain framework source, application source, evaluation data, or internal analysis.
 
+For frontend tasks, use the [frontend workflow](../docs/frontend/workflow.md) to locate the owning code and the [guardrails](../docs/frontend/guardrails.md) to choose verification evidence.
+
 ## Installation
 
 Copy the **contents** of `dist/` into the root of the target Signals repository.
@@ -42,11 +44,17 @@ See [PROMPT-EXAMPLES.md](PROMPT-EXAMPLES.md) for practical prompts.
 
 Use the [`signals-requirement-analysis-and-clarification`](../skills/signals-requirement-analysis-and-clarification/SKILL.md) Skill when a user story, bug, task, investigation, or informal request is not yet ready for technical design. It inspects the actual application, reconstructs existing behavior, cites material findings, identifies constraints and contradictions, asks only evidence-backed questions that require human judgment, and returns a clarified requirement without implementing or planning the change.
 
+## Reviewing frontend changes
+
+Use [frontend code review](../skills/signals-frontend-code-review/SKILL.md) to trace a diff through affected interactions and consumers. For a full-stack review, check both sides of the public contract and return a single set of findings. Review alone makes no edits.
+
 ## Designing before implementation
 
 Use the [`signals-solution-design`](../skills/signals-solution-design/SKILL.md) Skill when a ticket and its business requirements are already agreed but the implementation needs an evidence-backed technical design. It inspects the actual application, cites current-state claims, classifies every architectural change, traces each requirement through tests and tasks, and does not implement the feature.
 
 ## Onboarding an existing project
+
+Whole-project onboarding selects each applicable specialist automatically. For a targeted request, use [backend onboarding](../skills/signals-backend-onboarding/SKILL.md) or [frontend onboarding](../skills/signals-frontend-onboarding/SKILL.md) directly. Inspection leaves no notes. A standalone refresh checks for file changes outside its own backend or frontend notes directory against an external snapshot.
 
 Use the [`signals-project-onboarding`](../skills/signals-project-onboarding/SKILL.md) Skill after installing the package into an established Signals application. It inspects the application in read-only mode and creates or refreshes evidence-backed Project Intelligence under `.signals/project/`. It preserves human-authored overrides, exposes conflicts and unknowns, verifies that application files were not changed, and leaves certification to a separate review workflow.
 

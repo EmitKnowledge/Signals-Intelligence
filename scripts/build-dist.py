@@ -19,6 +19,7 @@ DIST = ROOT / "dist"
 METADATA_FILE = KNOWLEDGE / "metadata" / "build-metadata.json"
 
 DIRECTORY_MAPPINGS = (
+    (KNOWLEDGE / "docs" / "frontend", DIST / ".signals" / "docs" / "frontend", "frontend"),
     (KNOWLEDGE / "agent", DIST / ".signals" / "docs" / "agent", "agent"),
     (KNOWLEDGE / "docs" / "signals", DIST / ".signals" / "docs" / "framework", "framework"),
     (KNOWLEDGE / "docs" / "architecture", DIST / ".signals" / "docs" / "architecture", "architecture"),
@@ -39,6 +40,7 @@ TOP_LEVEL_FILES = (
 
 REWRITES: dict[str, tuple[tuple[str, str, str], ...]] = {
     "agents-entry": (
+        ("docs/frontend/", ".signals/docs/frontend/", "AGENTS frontend paths"),
         ("docs/signals/", ".signals/docs/framework/", "AGENTS framework paths"),
         ("docs/architecture/", ".signals/docs/architecture/", "AGENTS architecture paths"),
         ("agent/", ".signals/docs/agent/", "AGENTS agent paths"),
@@ -47,6 +49,7 @@ REWRITES: dict[str, tuple[tuple[str, str, str], ...]] = {
         ("references/", ".signals/docs/references/", "AGENTS reference paths"),
     ),
     "agent": (
+        ("../docs/frontend/", "../frontend/", "agent frontend links"),
         ("../docs/signals/", "../framework/", "agent framework links"),
         ("../docs/architecture/", "../architecture/", "agent architecture links"),
         ("../skills/", "../../../.agents/skills/", "agent skill links"),
@@ -76,6 +79,7 @@ REWRITES: dict[str, tuple[tuple[str, str, str], ...]] = {
         ("../skills/", "../../.agents/skills/", "example skill links"),
     ),
     "skills": (
+        ("../../docs/frontend/", "../../../.signals/docs/frontend/", "Skill frontend links"),
         ("../../AGENTS.md", "../../../AGENTS.md", "Skill AGENTS links"),
         ("../../agent/", "../../../.signals/docs/agent/", "Skill agent links"),
         ("../../docs/signals/", "../../../.signals/docs/framework/", "Skill framework links"),
@@ -86,6 +90,7 @@ REWRITES: dict[str, tuple[tuple[str, str, str], ...]] = {
         ("../../templates/", "../../../.signals/templates/", "Skill template links"),
     ),
     "package": (
+        ("../docs/frontend/", ".signals/docs/frontend/", "package frontend links"),
         ("../templates/", ".signals/templates/", "README template links"),
         ("../metadata/", ".signals/metadata/", "README metadata links"),
         ("../skills/", ".agents/skills/", "README skill links"),

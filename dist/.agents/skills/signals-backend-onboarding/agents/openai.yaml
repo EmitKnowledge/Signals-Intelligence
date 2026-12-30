@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backend Onboarding"
+  short_description: "Map backend hosts, processes and data ownership"
+  default_prompt: "Use $signals-backend-onboarding to refresh only the backend notes for this application. Trace representative operations and report evidence gaps and the guard result."
