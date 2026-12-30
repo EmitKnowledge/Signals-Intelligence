@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend UI Design"
+  short_description: "Design UI flows and check consistency across screens"
+  default_prompt: "Use $signals-frontend-ui-design to design or assess the requested UI against shared layouts, theme variables and component variants. Cover relevant states, focus, responsive behavior and recovery. Separate approved decisions from proposals and leave the application unchanged."

@@ -48,6 +48,14 @@ Use the [`signals-requirement-analysis-and-clarification`](../skills/signals-req
 
 Use [frontend API consumption](../skills/signals-frontend-api-consumption/SKILL.md) for handwritten and generated clients. Trace the request, session policy and visible result before deciding whether the caller, client or server needs to change.
 
+## Designing frontend interactions
+
+Use [frontend UI design](../skills/signals-frontend-ui-design/SKILL.md) to propose the layout, states and recovery of a screen or control using the established design system. Preserve agreed requirements when contributing to a broader technical design.
+
+## Verifying frontend behavior
+
+Use [frontend verification](../skills/signals-frontend-verification/SKILL.md) for UI checks, regression tests and release evidence. Combine it with [Signals testing](../skills/signals-testing/SKILL.md) when verifying actual server behavior.
+
 ## Reviewing frontend changes
 
 Use [frontend code review](../skills/signals-frontend-code-review/SKILL.md) to trace a diff through affected interactions and consumers. For a full-stack review, check both sides of the public contract and return a single set of findings. Review alone makes no edits.

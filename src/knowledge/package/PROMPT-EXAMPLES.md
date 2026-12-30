@@ -28,6 +28,24 @@ Use $signals-backend-onboarding to refresh only the backend notes. Verify API an
 Use $signals-frontend-api-consumption to trace a save that times out. Check the existing client, interceptors and server repeat policy. Explain whether recovery can repeat the effect. Inspect only.
 ```
 
+## Design a frontend interaction
+
+```text
+Use $signals-frontend-ui-design to propose a confirmation dialog for removing a saved filter. Reuse our existing modal and theme. Cover keyboard dismissal, a failed removal and focus when the trigger disappears. Design only.
+```
+
+## Audit visual consistency
+
+```text
+Use $signals-frontend-ui-design to compare the settings and profile screens. Trace the layout, spacing, theme variables and switch styles to their shared sources. List supported button and pill variants by size, tone and state. Separate approved exceptions from unexplained differences. No edits.
+```
+
+## Verify a frontend interaction
+
+```text
+Use $signals-frontend-verification to check the editor after a conflict. Confirm the draft survives and focus reaches the error. Run the existing local tests and identify what still needs a connected host. Do not change files.
+```
+
 ## Review frontend changes
 
 ```text

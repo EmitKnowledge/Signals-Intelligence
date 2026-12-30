@@ -46,6 +46,8 @@ Read only the guidance that changes the decision:
 
 ## Review
 
+For visual changes compare the affected screen with the [shared UI baseline](../../docs/frontend/ui-consistency.md). Check component variants, spacing, token bindings and state styles. Respect scoped exceptions. Cite the established rule and concrete impact for findings. Keep subjective preferences separate.
+
 1. Pick a concrete entry, actor and starting state. Trace the normal action and the highest-risk alternate transition. For example, follow a late response after switching records or the focus destination after dismissing a dialog.
 2. Verify authority and data handling. Identify where the server enforces access, how the UI handles denial, and whether changed rendering, navigation or storage exposes data. Missing server source leaves enforcement unverified.
 3. For API changes compare the actual serialized request, session behavior, result and fault handling with the owning endpoint. For a full-stack review use [Signals code review](../signals-code-review/SKILL.md) for the server portion. Report one finding per root cause with evidence from both sides. A frontend-only review may inspect the contract without expanding into a backend audit.

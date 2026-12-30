@@ -78,6 +78,8 @@ Use $signals-testing to add boundary-aligned tests for the CreateCustomer featur
 | `$signals-code-review` | Perform a risk-ranked review of correctness, architecture, security, reliability, compatibility, and coverage. |
 | `$signals-frontend-code-review` | Review frontend behavior, accessibility and API compatibility. Separate actionable regressions from verification gaps. |
 | `$signals-frontend-api-consumption` | Trace or change handwritten and generated API calls, request mapping, structured faults and recovery. |
+| `$signals-frontend-ui-design` | Propose accessible screens and interactions using existing components, themes and recovery patterns. |
+| `$signals-frontend-verification` | Plan, run and diagnose frontend tests. Distinguish UI behavior, connected operations and published assets. |
 
 ### Specialist skills
 

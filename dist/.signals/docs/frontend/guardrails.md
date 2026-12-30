@@ -12,6 +12,7 @@ Use the [frontend workflow](workflow.md) to establish scope and ownership. Apply
 ## Preserve ownership and compatibility
 
 - Keep the existing framework, router, design system, translations, transport and build conventions for routine changes. An example's folder names, libraries and styling choices apply only when the target adopts them.
+- Follow [application-wide UI consistency](ui-consistency.md) for visual changes. Reuse the approved layout, margin and padding rules, color variables and shared control variants across equivalent screens. Keep explicit exceptions scoped to the requested surface.
 - Check callers before changing shared components, events, URLs, query parameters, translation keys or emitted assets. For a local change, scope styles and behavior to the owning feature.
 - Locate the source of generated clients and pages. Regenerate only for an authorized change with the project's command and inspect the diff for unrelated changes.
 - For a migration, capture baseline routes, state transitions and server dependencies. Verify required parity, document intentional differences and establish rollback before switching traffic. Check remaining consumers before removing dependencies.
@@ -29,6 +30,8 @@ Use the [frontend workflow](workflow.md) to establish scope and ownership. Apply
 - Inspect both transport status and application result before using a payload. Distinguish empty data, denial and failure. Preserve valid input on recoverable errors and associate actionable feedback with the affected control.
 
 ## Verification
+
+Use the [verification guide](verification.md) to match each claim to a check. Keep simulated results, connected operations and published assets separate. A blocked check limits the affected claim. Continue independent checks within scope.
 
 Select checks from the affected risks and requested scope. In a read-only review, inspect evidence for the scenarios below and recommend missing tests. Record the entry point, action, expected result, actual observation and evidence source. Prefer controlled responses and bounded waits for timing-dependent behavior.
 

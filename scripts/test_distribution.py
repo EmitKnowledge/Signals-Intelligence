@@ -49,6 +49,15 @@ class DistributionTests(unittest.TestCase):
     def test_empty_documentation(self):
         for relative in (
             ".signals/docs/frontend/state-management.md",
+            ".signals/docs/frontend/ui-design.md",
+            ".signals/docs/frontend/ui-consistency.md",
+            ".agents/skills/signals-frontend-ui-design/references/data-intensive-interfaces.md",
+            ".agents/skills/signals-frontend-ui-design/references/complex-user-journeys.md",
+            ".agents/skills/signals-frontend-ui-design/references/layout-and-visual-hierarchy.md",
+            ".agents/skills/signals-frontend-ui-design/references/design-handoff.md",
+            ".agents/skills/signals-frontend-ui-design/references/interactions.md",
+            ".signals/docs/frontend/verification.md",
+            ".agents/skills/signals-frontend-verification/references/scenarios.md",
             ".agents/skills/signals-frontend-api-consumption/references/outcomes-and-tests.md",
         ):
             with self.subTest(path=relative):

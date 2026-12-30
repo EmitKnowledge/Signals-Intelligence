@@ -23,6 +23,8 @@ Skills can inspect the current workspace automatically, but prompts work best wh
 | Review code or a proposed design | `$signals-code-review` |
 | Review a frontend diff or user interaction | `$signals-frontend-code-review` |
 | Trace or change frontend API calls | `$signals-frontend-api-consumption` |
+| Design a screen or interaction | `$signals-frontend-ui-design` |
+| Verify UI behavior or diagnose frontend tests | `$signals-frontend-verification` |
 | Integrate an external service or provider | `$signals-external-integration` |
 
 For an established project, the usual sequence is:
@@ -270,6 +272,38 @@ Use $signals-frontend-api-consumption to fix stale search results. Preserve the 
 ```
 
 Use `$signals-api-process` for authorized server changes. A client investigation does not authorize regeneration or a server contract migration.
+
+## `$signals-frontend-ui-design`
+
+Identify the user, action, existing entry point and agreed constraints. The skill proposes the interaction and acceptance checks without changing application files.
+
+```text
+Use $signals-frontend-ui-design to design an inline editor for the display name. Reuse the current form controls. Show how users recover from validation errors and what happens when they leave with unsaved changes. Flag open policy decisions.
+```
+
+```text
+Use $signals-frontend-ui-design to adapt the existing navigation for narrow screens. Preserve destinations and describe keyboard use, long translations and focus after selecting a link.
+```
+
+```text
+Use $signals-frontend-ui-design to audit UI consistency across the application. Compare layout dimensions, margins, padding and color variables. Inventory button, pill, toggle and checkbox variants. Report deviations and explicitly approved exceptions without making changes.
+```
+
+For a full technical plan, combine with `$signals-solution-design` and keep one set of requirements and decisions.
+
+## `$signals-frontend-verification`
+
+Identify the changed action, expected result, permitted environment and whether you want a plan, a test run or new coverage.
+
+```text
+Use $signals-frontend-verification to plan checks for a translated button label on mobile and desktop. Do not run tests or edit files.
+```
+
+```text
+Use $signals-frontend-verification to run the existing checkout tests with isolated fixtures. Check duplicate activation and lost responses. Report attempts, confirmed effects and remaining uncertainty. Do not fix defects.
+```
+
+Pair with `$signals-testing` for real Signals host checks. A simulated response verifies only the behavior exercised with that fixture.
 
 ## `$signals-frontend-code-review`
 

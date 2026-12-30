@@ -28,7 +28,7 @@ Use the full [search-before-create procedure](agent/search-before-create.md) whe
 ## Source precedence
 
 - Explicit product decisions and applicable project instructions govern the current change.
-- For runtime behavior, pass the [version compatibility gate](docs/architecture/signals-version-compatibility.md). Use `docs/signals` only for verified 4.x targets.
+- For Signals runtime behavior, pass the [version compatibility gate](docs/architecture/signals-version-compatibility.md). Use `docs/signals` only for verified 4.x targets.
 - Apply the packaged precedence in [source precedence](agent/source-precedence.md): current represented framework behavior, framework documentation, Boilerplate architecture, approved canonical patterns, current-project conventions, acceptable history, then legacy patterns.
 - Existing project code is important reuse and compatibility context, but frequency does not make a pattern canonical.
 
@@ -37,6 +37,10 @@ Resolve nuances and conflicts with [agent/source-precedence.md](agent/source-pre
 ## Required workflow
 
 Choose the requested stage first. For inspection, review and design, use read-only checks and return evidence or a plan without editing the application. Onboarding uses its own write boundaries. Keep changes and test execution within the authorized scope.
+
+For a screen proposal or consistency audit, use [frontend UI design](skills/signals-frontend-ui-design/SKILL.md). Apply [UI consistency](docs/frontend/ui-consistency.md) when designing, implementing, reviewing or verifying visual changes. When a technical solution design is requested, include the UI decisions in that design under the same requirements.
+
+For frontend test planning, execution and diagnosis, use [frontend verification](skills/signals-frontend-verification/SKILL.md). Pair with [Signals testing](skills/signals-testing/SKILL.md) for affected server boundaries. Report simulated and connected evidence separately.
 
 For frontend API calls, use [frontend API consumption](skills/signals-frontend-api-consumption/SKILL.md). For changes to the public Signals endpoint, also apply [API process](skills/signals-api-process/SKILL.md) within the authorized scope.
 
@@ -80,6 +84,8 @@ Verify ownership, dependencies, security, validation, failure handling, consiste
 | Trace frontend ownership or refresh frontend notes only | [`signals-frontend-onboarding`](skills/signals-frontend-onboarding/SKILL.md) |
 | Review a frontend change or the UI portion of a full-stack diff | [`signals-frontend-code-review`](skills/signals-frontend-code-review/SKILL.md) |
 | Trace or change how the frontend consumes an API | [`signals-frontend-api-consumption`](skills/signals-frontend-api-consumption/SKILL.md) |
+| Design a screen, control or interaction | [`signals-frontend-ui-design`](skills/signals-frontend-ui-design/SKILL.md) |
+| Plan, run or diagnose frontend checks | [`signals-frontend-verification`](skills/signals-frontend-verification/SKILL.md) |
 | Bootstrap a new application | [`signals-bootstrap-project`](skills/signals-bootstrap-project/SKILL.md) |
 | Implement a feature | [feature placement](docs/architecture/feature-placement.md), [pattern index](patterns/index.md), [`signals-implement-feature`](skills/signals-implement-feature/SKILL.md) |
 | Design a feature from clarified requirements without implementing it | [`signals-solution-design`](skills/signals-solution-design/SKILL.md) |

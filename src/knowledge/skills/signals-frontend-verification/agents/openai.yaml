@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Verification"
+  short_description: "Verify UI behavior, API integration and published assets"
+  default_prompt: "Use $signals-frontend-verification to select checks for the changed behavior, verify within scope and report simulated, connected and blocked results separately."
