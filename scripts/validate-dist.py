@@ -23,6 +23,7 @@ REQUIRED_PATHS = (
     ".signals/docs",
     ".signals/docs/frontend/workflow.md",
     ".signals/docs/frontend/guardrails.md",
+    ".signals/docs/frontend/api-consumption.md",
     ".signals/docs/frontend/anti-patterns.md",
     ".signals/docs/frontend/component-architecture.md",
     ".signals/docs/frontend/state-management.md",
@@ -32,6 +33,10 @@ REQUIRED_PATHS = (
     ".signals/templates",
     ".signals/metadata/SOURCES.md",
     ".signals/metadata/VERSION.md",
+    ".agents/skills/signals-frontend-api-consumption/SKILL.md",
+    ".agents/skills/signals-frontend-api-consumption/agents/openai.yaml",
+    ".agents/skills/signals-frontend-api-consumption/references/client-selection.md",
+    ".agents/skills/signals-frontend-api-consumption/references/outcomes-and-tests.md",
     ".agents/skills/signals-frontend-code-review/SKILL.md",
     ".agents/skills/signals-frontend-code-review/agents/openai.yaml",
     ".agents/skills/signals-frontend-code-review/references/review-scenarios.md",
@@ -67,6 +72,7 @@ REQUIRED_PATHS = (
 )
 
 EXPECTED_SKILLS = {
+    "signals-frontend-api-consumption",
     "signals-frontend-code-review",
     "signals-backend-onboarding",
     "signals-frontend-onboarding",
@@ -387,6 +393,8 @@ def validate_structure(root: Path, audit: Audit) -> None:
     for path in root.rglob("*"):
         if path.is_symlink():
             audit.structural_errors.append(f"Symlinks are not allowed in the package: {path.relative_to(root)}")
+        elif path.is_file() and path.suffix.lower() == ".md" and not path.read_text(encoding="utf-8-sig").strip():
+            audit.structural_errors.append(f"Empty Markdown document: {path.relative_to(root)}")
         lowered_parts = {part.lower() for part in path.relative_to(root).parts}
         if lowered_parts.intersection({"evaluation", "analysis", "pattern-candidates"}):
             audit.evaluation_leakage.append(f"Internal-only path packaged: {path.relative_to(root)}")
@@ -438,6 +446,11 @@ def validate_package(root: Path) -> Audit:
     audit = Audit()
     if not root.is_dir():
         audit.structural_errors.append(f"Distribution root does not exist: {root}")
+        return audit
+    # Reject local knowledge before scanning text or copying the distribution for isolation.
+    signals = root / ".signals"
+    if signals.is_dir() and any(child.name.casefold() == "project" for child in signals.iterdir()):
+        audit.structural_errors.append("Application-specific knowledge is not distributable: .signals/project")
         return audit
     validate_structure(root, audit)
     validate_references(root, audit)

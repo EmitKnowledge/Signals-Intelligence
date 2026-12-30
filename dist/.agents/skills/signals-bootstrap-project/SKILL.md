@@ -51,7 +51,7 @@ python3 .agents/skills/signals-bootstrap-project/scripts/bootstrap_from_boilerpl
 The script must pass before manual edits. It:
 
 - accepts only an empty destination or one containing the installed Signals knowledge package;
-- installs this complete knowledge package into an empty destination, while preserving an already-installed package;
+- installs reusable knowledge in an empty destination and excludes the source application's **.signals/project/** notes. An existing target retains its own package and project notes.
 - verifies a clean pinned Git checkout when repository metadata is available;
 - copies the Boilerplate working tree without upstream Git/build artifacts;
 - renames `App.*` projects, paths, namespaces, assembly scan prefixes, and solution references;

@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import os
+import runpy
 from pathlib import Path
 
 
@@ -32,6 +33,37 @@ def file_hash(path: Path) -> str:
 
 def raise_walk_error(error: OSError) -> None:
     raise error
+
+
+def protected_records(notes: Path) -> dict[str, str]:
+    """Track human records inside the otherwise writable project subtree."""
+    records: dict[str, str] = {}
+    overrides = notes / "overrides"
+    for directory in (overrides, notes / "onboarding"):
+        if directory.is_symlink() or directory.resolve() != directory:
+            raise ValueError(f"Redirected project notes directory: {directory}")
+    paths = [notes / "onboarding" / "CERTIFICATION.md"]
+    if overrides.exists():
+        for current, directories, files in os.walk(overrides, onerror=raise_walk_error):
+            for name in directories:
+                directory = Path(current) / name
+                if directory.is_symlink() or directory.resolve() != directory:
+                    raise ValueError(f"Redirected override directory: {directory}")
+            paths.extend(Path(current) / name for name in files)
+    for path in paths:
+        if path.is_symlink() or (path.exists() and not path.is_file()):
+            raise ValueError(f"Expected a regular protected file: {path}")
+        if path.is_file():
+            records[path.relative_to(notes).as_posix()] = file_hash(path)
+    return records
+
+
+def placeholder_hashes() -> dict[str, str]:
+    # Load the initializer's exact UTF-8/LF templates without creating __pycache__ in the app.
+    templates = runpy.run_path(str(Path(__file__).with_name("initialize_project_intelligence.py")))
+    certification = "onboarding/CERTIFICATION.md"
+    defaults = {**templates["OVERRIDE_FILES"], certification: templates["GENERATED_FILES"][certification]}
+    return {name: hashlib.sha256(body.encode("utf-8")).hexdigest() for name, body in defaults.items()}
 
 
 def inventory(project_root: Path, allowed_root: Path) -> dict[str, dict[str, str | int]]:
@@ -100,6 +132,9 @@ def write_snapshot(args: argparse.Namespace) -> int:
         "allowed_root": str(allowed_root),
         "files": inventory(project_root, allowed_root),
     }
+    if args.scope == "project":
+        payload["protected"] = protected_records(allowed_root)
+        payload["placeholders"] = placeholder_hashes()
     with output.open("x", encoding="utf-8", newline="\n") as handle:
         json.dump(payload, handle, indent=2, sort_keys=True)
         handle.write("\n")
@@ -121,12 +156,26 @@ def verify_snapshot(args: argparse.Namespace) -> int:
 
     before = payload["files"]
     after = inventory(project_root, allowed_root)
+    full_scope = payload.get("scope", "project") == "project"
+    if full_scope:
+        if "protected" in payload:
+            prefix = allowed_root.relative_to(project_root).as_posix()
+            original = payload["protected"]
+            for name, digest in original.items():
+                before[f"{prefix}/{name}"] = digest
+            for name, digest in protected_records(allowed_root).items():
+                if name not in original and payload["placeholders"].get(name) == digest:
+                    continue
+                after[f"{prefix}/{name}"] = digest
+        else:
+            print("Legacy snapshot: human records were not captured. Verify them separately.")
     added = sorted(after.keys() - before.keys())
     deleted = sorted(before.keys() - after.keys())
     modified = sorted(path for path in before.keys() & after.keys() if before[path] != after[path])
 
     if not (added or deleted or modified):
-        print("Application read-only guard: PASS")
+        status = "LIMITED" if full_scope and "protected" not in payload else "PASS"
+        print(f"Application read-only guard: {status}")
         print(f"Changes outside {allowed_root.relative_to(signals_root).as_posix()}: 0")
         return 0
 

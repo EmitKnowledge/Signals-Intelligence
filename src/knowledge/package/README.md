@@ -44,6 +44,10 @@ See [PROMPT-EXAMPLES.md](PROMPT-EXAMPLES.md) for practical prompts.
 
 Use the [`signals-requirement-analysis-and-clarification`](../skills/signals-requirement-analysis-and-clarification/SKILL.md) Skill when a user story, bug, task, investigation, or informal request is not yet ready for technical design. It inspects the actual application, reconstructs existing behavior, cites material findings, identifies constraints and contradictions, asks only evidence-backed questions that require human judgment, and returns a clarified requirement without implementing or planning the change.
 
+## Consuming an API from the frontend
+
+Use [frontend API consumption](../skills/signals-frontend-api-consumption/SKILL.md) for handwritten and generated clients. Trace the request, session policy and visible result before deciding whether the caller, client or server needs to change.
+
 ## Reviewing frontend changes
 
 Use [frontend code review](../skills/signals-frontend-code-review/SKILL.md) to trace a diff through affected interactions and consumers. For a full-stack review, check both sides of the public contract and return a single set of findings. Review alone makes no edits.

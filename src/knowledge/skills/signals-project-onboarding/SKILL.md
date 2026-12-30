@@ -56,7 +56,7 @@ python3 <signals-root>/.agents/skills/signals-project-onboarding/scripts/applica
   --output <temporary-path-outside-application>
 ```
 
-5. If the project is too large for a full hash snapshot, record that limitation in `onboarding/STATUS.md` and capture each Git worktree's exact status plus hashes of already-dirty files. Never weaken the guard silently.
+5. If a full snapshot is impractical, capture each worktree's baseline status and hashes of dirty files before writing. Separately capture all overrides and the certification record, including untracked files. Verify these against the same baseline after writing. Report this as limited coverage. If protected records cannot be verified, keep inspection read-only and report the blocker.
 
 If the application root cannot be established safely, create no Project Intelligence, report the ambiguity, and stop. If optional history is unavailable, continue.
 
@@ -167,7 +167,7 @@ Use `REVIEW_REQUIRED` for material conflicts or unknowns requiring judgment and 
 
 ## Verify the read-only boundary
 
-Before finalizing readiness, inspect the diff inside the project notes directory, including untracked files. Confirm that existing overrides, certification and unrelated notes are preserved. The project guard excludes this entire directory. Run the guard against the original snapshot:
+Before finalizing readiness, inspect the diff inside the project notes directory, including untracked files. The project guard checks existing overrides and certification as well as application files. It accepts missing protected placeholders created with the initializer's exact content. Inspect all other note changes manually. A legacy snapshot cannot verify protected records by itself. Run the guard against the original snapshot:
 
 ```bash
 python3 <signals-root>/.agents/skills/signals-project-onboarding/scripts/application_tree_guard.py \

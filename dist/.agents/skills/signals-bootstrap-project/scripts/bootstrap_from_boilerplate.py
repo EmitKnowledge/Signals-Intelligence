@@ -218,19 +218,30 @@ def validate_target(target: Path) -> bool:
 
 
 def copy_knowledge_package(package_root: Path, staging: Path) -> None:
+    ignore_cache = shutil.ignore_patterns(".DS_Store", "Thumbs.db", "__pycache__", "*.pyc")
+
+    def ignore_local_files(directory: str, names: list[str]) -> set[str]:
+        folder = Path(directory)
+        ignored = ignore_cache(directory, names)
+        if folder == package_root / ".signals":
+            ignored.update(name for name in names if name.casefold() == "project")
+        for name in names:
+            if name not in ignored and (folder / name).is_symlink():
+                raise BootstrapError(f"Knowledge package contains a symlink: {(folder / name).relative_to(package_root)}")
+        return ignored
+
     for entry_name in sorted(PACKAGE_ENTRIES):
         source = package_root / entry_name
         if not source.exists():
             raise BootstrapError(f"Knowledge package entry is missing: {source}")
-        for path in [source, *source.rglob("*")] if source.is_dir() else [source]:
-            if path.is_symlink():
-                raise BootstrapError(f"Knowledge package contains a symlink: {path.relative_to(package_root)}")
+        if source.is_symlink():
+            raise BootstrapError(f"Knowledge package contains a symlink: {entry_name}")
         destination = staging / entry_name
         if source.is_dir():
             shutil.copytree(
                 source,
                 destination,
-                ignore=shutil.ignore_patterns(".DS_Store", "Thumbs.db", "__pycache__", "*.pyc"),
+                ignore=ignore_local_files,
             )
         else:
             shutil.copy2(source, destination)

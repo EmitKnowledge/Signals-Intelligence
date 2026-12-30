@@ -87,6 +87,29 @@ class OnboardingGuardTests(unittest.TestCase):
         for scope in ("backend", "frontend"):
             self.assertEqual((self.notes / scope / "OVERVIEW.md").read_text(), scope)
         self.guard("verify", "--snapshot", self.snapshot)
+        (self.notes / "onboarding" / "CERTIFICATION.md").write_text("certified")
+        self.assertIn("CERTIFICATION.md", self.guard("verify", "--snapshot", self.snapshot, expected=1))
+
+    def test_project_protects_existing_human_records(self):
+        certification = self.notes / "onboarding" / "CERTIFICATION.md"
+        certification.parent.mkdir()
+        certification.write_text("human review")
+        nested = self.notes / "overrides" / "team" / "custom.md"
+        nested.parent.mkdir()
+        nested.write_text("custom")
+        self.capture()
+        self.override.write_text("edited")
+        nested.unlink()
+        certification.unlink()
+        report = self.guard("verify", "--snapshot", self.snapshot, expected=1)
+        self.assertIn("MODIFIED: host/.signals/project/overrides/PROJECT-RULES.md", report)
+        self.assertIn("DELETED: host/.signals/project/overrides/team/custom.md", report)
+        self.assertIn("DELETED: host/.signals/project/onboarding/CERTIFICATION.md", report)
+
+    def test_project_rejects_unexpected_override_creation(self):
+        self.capture()
+        (self.notes / "overrides" / "extra.md").write_text("unexpected")
+        self.assertIn("extra.md", self.guard("verify", "--snapshot", self.snapshot, expected=1))
 
     def test_default_and_legacy_project_snapshots(self):
         self.capture()
@@ -94,8 +117,11 @@ class OnboardingGuardTests(unittest.TestCase):
         self.guard("verify", "--snapshot", self.snapshot)
         payload = json.loads(self.snapshot.read_text(encoding="utf-8"))
         self.assertEqual(payload.pop("scope"), "project")
+        payload.pop("protected", None)
         self.snapshot.write_text(json.dumps(payload), encoding="utf-8")
-        self.guard("verify", "--snapshot", self.snapshot)
+        report = self.guard("verify", "--snapshot", self.snapshot)
+        self.assertIn("LIMITED", report)
+        self.assertNotIn("PASS", report)
         self.widget.write_text("changed")
         self.assertIn("MODIFIED: widget.js",
                       self.guard("verify", "--snapshot", self.snapshot, expected=1))

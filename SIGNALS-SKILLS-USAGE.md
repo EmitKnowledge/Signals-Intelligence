@@ -22,6 +22,7 @@ Skills can inspect the current workspace automatically, but prompts work best wh
 | Add, run, or diagnose tests | `$signals-testing` |
 | Review code or a proposed design | `$signals-code-review` |
 | Review a frontend diff or user interaction | `$signals-frontend-code-review` |
+| Trace or change frontend API calls | `$signals-frontend-api-consumption` |
 | Integrate an external service or provider | `$signals-external-integration` |
 
 For an established project, the usual sequence is:
@@ -255,6 +256,20 @@ Use isolated resources, avoid unbounded sleeps, and report skipped infrastructur
 ```
 
 Expected result: deterministic tests at the lowest adequate layers, plus integration or contract tests for every real changed boundary. A direct lifecycle-method test is not accepted as the only proof of mediated behavior.
+
+## `$signals-frontend-api-consumption`
+
+Identify the action, target client and desired outcome. The skill traces the real contract, reuses existing transport and distinguishes local UI proof from server verification.
+
+```text
+Use $signals-frontend-api-consumption to trace this export from the filter form to the endpoint. Explain which filters are serialized. Do not edit files or regenerate clients.
+```
+
+```text
+Use $signals-frontend-api-consumption to fix stale search results. Preserve the existing client and endpoint. Verify that an older response or error cannot replace newer results.
+```
+
+Use `$signals-api-process` for authorized server changes. A client investigation does not authorize regeneration or a server contract migration.
 
 ## `$signals-frontend-code-review`
 

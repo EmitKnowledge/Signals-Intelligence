@@ -20,7 +20,7 @@ Validation checks required files, all relative Markdown targets, root-relative p
 
 ## Source maintenance
 
-After rebuilding, run `python -B scripts/test_onboarding_guard.py` to check backend-only, frontend-only and full-project boundaries, including older snapshots and preservation of specialist notes.
+After rebuilding, run `python -B -m unittest discover -s scripts -p "test_*.py"` to check package isolation, non-empty Markdown, protected records and all three onboarding scopes. Validate release directories before installation. A populated application's `.signals/project/` belongs only to that application and fails release validation.
 
 - Update `src/knowledge/package/VERSION` and `src/knowledge/metadata/build-metadata.json` together for a knowledge release.
 - Update analysed commits and the build date when upstream evidence changes.

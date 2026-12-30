@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend API Consumption"
+  short_description: "Trace and integrate frontend API operations"
+  default_prompt: "Use $signals-frontend-api-consumption to trace the requested interaction through the existing client, check its API contract and verify success and failure behavior within the requested scope."

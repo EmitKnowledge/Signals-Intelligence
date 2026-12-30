@@ -22,6 +22,12 @@ Use $signals-backend-onboarding to trace the scheduled synchronization job and i
 Use $signals-backend-onboarding to refresh only the backend notes. Verify API and worker ownership and report unresolved contracts.
 ```
 
+## Investigate frontend API behavior
+
+```text
+Use $signals-frontend-api-consumption to trace a save that times out. Check the existing client, interceptors and server repeat policy. Explain whether recovery can repeat the effect. Inspect only.
+```
+
 ## Review frontend changes
 
 ```text

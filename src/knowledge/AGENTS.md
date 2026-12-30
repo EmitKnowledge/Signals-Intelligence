@@ -36,6 +36,10 @@ Resolve nuances and conflicts with [agent/source-precedence.md](agent/source-pre
 
 ## Required workflow
 
+Choose the requested stage first. For inspection, review and design, use read-only checks and return evidence or a plan without editing the application. Onboarding uses its own write boundaries. Keep changes and test execution within the authorized scope.
+
+For frontend API calls, use [frontend API consumption](skills/signals-frontend-api-consumption/SKILL.md). For changes to the public Signals endpoint, also apply [API process](skills/signals-api-process/SKILL.md) within the authorized scope.
+
 For a frontend diff, use [frontend code review](skills/signals-frontend-code-review/SKILL.md). For a full-stack review, combine it with [Signals code review](skills/signals-code-review/SKILL.md) and report shared contract defects once. Review alone leaves files and project notes unchanged.
 
 For frontend changes, start with the [frontend workflow](docs/frontend/workflow.md) and apply the [frontend guardrails](docs/frontend/guardrails.md). Trace the affected screen before choosing stack guidance. For a shared API change, use one contract and acceptance checklist across the frontend and backend. Skip frontend discovery for backend-only tasks that leave the UI and its contracts unchanged.
@@ -46,19 +50,19 @@ For a brand-new application, use [`signals-bootstrap-project`](skills/signals-bo
 
 For whole-project onboarding or refresh, use [`signals-project-onboarding`](skills/signals-project-onboarding/SKILL.md). It selects the applicable backend and frontend workflows, combines their evidence and owns the project-wide guard and status. All onboarding treats application code as read-only evidence and leaves implementation and certification outside the task.
 
-1. Establish the exact Signals package cohort and apply the [version compatibility gate](docs/architecture/signals-version-compatibility.md); then identify the entry point, affected hosts, trust boundary, compatibility surface, and business invariant.
-2. Follow [agent/decision-tree.md](agent/decision-tree.md).
+1. Identify the affected entry point, runtime, trust boundary, compatibility surface and expected behavior. For frontend-local work, use the installed frontend stack and applicable UI checks. Missing server projects do not block independent frontend work.
+2. For Signals runtime claims, public endpoint changes or server implementation, establish the affected Signals versions and apply the [version compatibility gate](docs/architecture/signals-version-compatibility.md). Use the [decision tree](agent/decision-tree.md) when choosing Signals constructs. If server evidence is unavailable, mark those claims unverified and continue independent checks.
 3. Consult sources according to [agent/source-precedence.md](agent/source-precedence.md).
 4. Load only the relevant architecture document, pattern card from [patterns/index.md](patterns/index.md), skill, and canonical example.
 5. Trace the current end-to-end implementation before editing.
 6. Implement the smallest coherent change at every required boundary.
 7. Run the layered tests and checks required by [agent/definition-of-done.md](agent/definition-of-done.md).
 
-The detailed procedure is in [agent/implementation-workflow.md](agent/implementation-workflow.md).
+For Signals application changes, follow the detailed [implementation workflow](agent/implementation-workflow.md) at the affected server boundaries.
 
 ## Definition of done
 
-A change is incomplete until ownership/dependencies, security/validation, fault and consistency semantics, host discovery/lifecycle, compatibility, and every changed test boundary are verified. Apply [agent/definition-of-done.md](agent/definition-of-done.md); do not count placeholders or mocked-away provider behavior as proof.
+Verify ownership, dependencies, security, validation, failure handling, consistency, host discovery, lifecycle and compatibility wherever the change affects them. Verify each changed test boundary using [agent/definition-of-done.md](agent/definition-of-done.md). Report gaps explicitly. Placeholders and mocked providers cannot prove live provider behavior.
 
 ## Knowledge navigation
 
@@ -75,6 +79,7 @@ A change is incomplete until ownership/dependencies, security/validation, fault 
 | Trace backend ownership or refresh backend notes only | [`signals-backend-onboarding`](skills/signals-backend-onboarding/SKILL.md) |
 | Trace frontend ownership or refresh frontend notes only | [`signals-frontend-onboarding`](skills/signals-frontend-onboarding/SKILL.md) |
 | Review a frontend change or the UI portion of a full-stack diff | [`signals-frontend-code-review`](skills/signals-frontend-code-review/SKILL.md) |
+| Trace or change how the frontend consumes an API | [`signals-frontend-api-consumption`](skills/signals-frontend-api-consumption/SKILL.md) |
 | Bootstrap a new application | [`signals-bootstrap-project`](skills/signals-bootstrap-project/SKILL.md) |
 | Implement a feature | [feature placement](docs/architecture/feature-placement.md), [pattern index](patterns/index.md), [`signals-implement-feature`](skills/signals-implement-feature/SKILL.md) |
 | Design a feature from clarified requirements without implementing it | [`signals-solution-design`](skills/signals-solution-design/SKILL.md) |

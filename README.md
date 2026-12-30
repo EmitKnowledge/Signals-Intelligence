@@ -25,7 +25,7 @@ The result is more reproducible engineering behavior: less guesswork, smaller co
 - Architecture rules for ownership, dependencies, placement, startup, naming, reliability, compatibility, and testing.
 - A search-before-create workflow, source-precedence rules, an implementation decision tree, anti-patterns, and a definition of done.
 - Approved pattern cards and focused examples for common application shapes.
-- Eighteen procedural Codex skills covering the development lifecycle and specialist concerns.
+- Nineteen procedural Codex skills covering the development lifecycle and specialist concerns.
 - A [frontend workflow](src/knowledge/docs/frontend/workflow.md) and [frontend guardrails](src/knowledge/docs/frontend/guardrails.md) for identifying route ownership, coordinating API changes and verifying user interactions.
 - A guarded project-bootstrap workflow based on a pinned Signals Boilerplate revision.
 - Build validation for structure, internal links, skill dependencies, leaked workspace paths, likely secrets, and isolated installability.
@@ -77,6 +77,7 @@ Use $signals-testing to add boundary-aligned tests for the CreateCustomer featur
 | `$signals-testing` | Design, add, run, diagnose, or review tests at the required Domain, process, adapter, HTTP, Worker, startup, and architecture boundaries. |
 | `$signals-code-review` | Perform a risk-ranked review of correctness, architecture, security, reliability, compatibility, and coverage. |
 | `$signals-frontend-code-review` | Review frontend behavior, accessibility and API compatibility. Separate actionable regressions from verification gaps. |
+| `$signals-frontend-api-consumption` | Trace or change handwritten and generated API calls, request mapping, structured faults and recovery. |
 
 ### Specialist skills
 

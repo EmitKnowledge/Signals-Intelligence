@@ -45,6 +45,8 @@ For a changed component or interaction, consult [component architecture](compone
 
 ## Shared API handoff
 
+Use `signals-frontend-api-consumption` to trace or change the client side. Follow [API consumption](api-consumption.md) for ownership, serialization and recovery. Keep the requested inspection, design, review or implementation scope.
+
 For an affected contract, capture the following once in the task's design, change summary or review. Reuse existing requirement identifiers.
 
 | Boundary | Evidence to capture |

@@ -2,6 +2,13 @@
 
 Use the [frontend workflow](workflow.md) to establish scope and ownership. Apply the checks relevant to the changed behavior. A review reports violations with their trigger, location and user impact. Distinguish missing proof from a demonstrated defect.
 
+## Scope and evidence
+
+- For frontend-only changes such as focus, labels or layout, use the actual frontend runtime and relevant consumers. Investigate Signals versions when server behavior affects the conclusion. Missing server evidence limits those claims only.
+- During inspection, review or design, use existing evidence and read-only checks. Do not persist onboarding notes, regenerate clients, run artifact-producing builds or submit writes. Report missing verification separately from proven defects.
+- During authorized testing, isolate test identities and data. Prefer controlled responses for retries and concurrency. Exercise writes only on an approved test target with known effects and cleanup. If an action could trigger live messages, charges or other external effects, stop that action until isolation is established.
+- Keep customer-specific evidence in the authorized project notes or requested report. Do not include local project notes, real payloads or credentials in shared examples, generated clients or distributable assets.
+
 ## Preserve ownership and compatibility
 
 - Keep the existing framework, router, design system, translations, transport and build conventions for routine changes. An example's folder names, libraries and styling choices apply only when the target adopts them.
@@ -23,7 +30,7 @@ Use the [frontend workflow](workflow.md) to establish scope and ownership. Apply
 
 ## Verification
 
-Select checks from the affected risks. Record the entry point, action, expected result, actual observation and evidence source. Prefer controlled responses and bounded waits for timing-dependent behavior.
+Select checks from the affected risks and requested scope. In a read-only review, inspect evidence for the scenarios below and recommend missing tests. Record the entry point, action, expected result, actual observation and evidence source. Prefer controlled responses and bounded waits for timing-dependent behavior.
 
 | Changed behavior | Evidence |
 |---|---|
