@@ -18,25 +18,29 @@ Skills can inspect the current workspace automatically, but prompts work best wh
 | Identify frontend route owners or refresh frontend notes | `$signals-frontend-onboarding` |
 | Investigate and clarify a requirement before design | `$signals-requirement-analysis-and-clarification` |
 | Produce a technical design from agreed requirements | `$signals-solution-design` |
+| Implement a frontend feature or fix | `$signals-frontend-implement-feature` |
 | Implement an approved feature or cross-layer change | `$signals-implement-feature` |
 | Add, run, or diagnose tests | `$signals-testing` |
 | Review code or a proposed design | `$signals-code-review` |
 | Review a frontend diff or user interaction | `$signals-frontend-code-review` |
 | Trace or change frontend API calls | `$signals-frontend-api-consumption` |
+| Plan frontend technical changes and tasks | `$signals-frontend-solution-design` |
 | Design a screen or interaction | `$signals-frontend-ui-design` |
 | Verify UI behavior or diagnose frontend tests | `$signals-frontend-verification` |
 | Integrate an external service or provider | `$signals-external-integration` |
 
-For an established project, the usual sequence is:
+## Workflow selection
 
-```text
-$signals-project-onboarding
-    -> $signals-requirement-analysis-and-clarification
-    -> $signals-solution-design
-    -> $signals-implement-feature
-    -> $signals-testing
-    -> $signals-code-review
-```
+Start at the requested stage. Use `$signals-project-onboarding` for a requested whole-project onboarding or refresh. Inspect temporarily for other tasks. Use `$signals-requirement-analysis-and-clarification` when behavior is unresolved. Carry the same criteria and decisions forward without repeating questions.
+
+| Stage | Frontend only | Backend only | Combined |
+|---|---|---|---|
+| Technical design | `$signals-frontend-solution-design` for focused plans | `$signals-solution-design` | One `$signals-solution-design` with frontend contributions |
+| Implementation | `$signals-frontend-implement-feature` | `$signals-implement-feature` or the relevant specialist | `$signals-implement-feature` coordinates the frontend specialist and server owners |
+| Verification | `$signals-frontend-verification` | `$signals-testing` | Both check the same scenarios and distinguish simulated from connected results |
+| Review | `$signals-frontend-code-review` | `$signals-code-review` | Both contribute to one review with shared findings reported once |
+
+Use `$signals-frontend-ui-design` for interaction proposals. Pair `$signals-frontend-api-consumption` with `$signals-api-process` when both sides of a public operation change. A design-only request stops before implementation. Verification and review alone leave product code unchanged.
 
 Use `$signals-external-integration` alongside solution design or implementation whenever the change crosses an external-system boundary.
 
@@ -197,6 +201,16 @@ Use $signals-solution-design to create an implementation-ready design for this r
 
 Expected result: an evidence-backed current-state analysis, proposed architectural delta, affected components, target data flow, traceability from each `BR-n` to tests and implementation tasks, compatibility analysis, risks, and open questions.
 
+## `$signals-frontend-implement-feature`
+
+Give the affected action, agreed outcome and allowed changes. Supply existing design decisions when available.
+
+```text
+Use $signals-frontend-implement-feature to fix the editor reopening with the previous record. Preserve the existing service and shared dialog. Add regression coverage for late responses and repeated opens.
+```
+
+For a combined feature, keep `$signals-implement-feature` as the coordinator. Pass the same criteria and contract decisions to both sides.
+
 ## `$signals-implement-feature`
 
 Use this skill to implement an end-to-end feature, cross-layer bug fix, or refactor that may affect Web, Core, contracts, repositories or integrations, hosts, and tests.
@@ -272,6 +286,18 @@ Use $signals-frontend-api-consumption to fix stale search results. Preserve the 
 ```
 
 Use `$signals-api-process` for authorized server changes. A client investigation does not authorize regeneration or a server contract migration.
+
+## `$signals-frontend-solution-design`
+
+Use agreed criteria and the current application to plan technical changes. For layout and interaction decisions alone use `$signals-frontend-ui-design`.
+
+```text
+Use $signals-frontend-solution-design to plan the editor change. AC-7 Keep the draft after a conflict. AC-8 Responses for a closed editor cannot change the reopened editor. Identify the state owner, affected callers, tasks and tests. Design only.
+```
+
+```text
+Use $signals-solution-design with $signals-frontend-solution-design for the ticket and numbered requirements already supplied. Include the caller, endpoint, failure behavior and compatibility checks in one technical design. Preserve the original identifiers.
+```
 
 ## `$signals-frontend-ui-design`
 

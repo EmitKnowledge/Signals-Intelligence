@@ -155,4 +155,4 @@ A-01 ...
 - `...`
 ```
 
-Include only confirmed decisions and assumptions the user explicitly accepted or did not reject after they were clearly presented. Make the result directly consumable by [`signals-solution-design`](../../signals-solution-design/SKILL.md). Do not append an implementation plan or start coding.
+Keep confirmed decisions separate from assumptions. Record accepted assumptions as such and leave material unresolved choices open. Preserve supplied identifiers for the [selected design handoff](../SKILL.md#select-the-design-handoff). Do not append an implementation plan or start coding.

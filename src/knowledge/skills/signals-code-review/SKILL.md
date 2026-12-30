@@ -11,6 +11,8 @@ Produce an evidence-backed, risk-ranked review against current Signals behavior 
 
 Review only unless the user also requests implementation.
 
+For a full-stack diff, use [frontend code review](../signals-frontend-code-review/SKILL.md) for the affected interaction and trace shared contract issues across both sides. Return one finding per root cause with evidence and user impact. For a frontend-only diff use the frontend specialist directly. Keep a server-only review within its requested scope. Review does not authorize fixes.
+
 ## Gather inputs
 
 - Identify the review scope or diff, target feature, application, and Signals version.

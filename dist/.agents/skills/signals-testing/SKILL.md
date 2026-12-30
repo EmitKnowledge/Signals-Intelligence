@@ -9,6 +9,8 @@ description: Design, add, run, diagnose, or review tests for Signals application
 
 Prove behavior at each changed boundary while isolating Signals process-wide state and external resources.
 
+For a user interaction affected by the server change, pair with [frontend verification](../signals-frontend-verification/SKILL.md). Match operation, actor, inputs and outcome across layers. Report simulated UI, connected host and blocked checks separately in one result. For UI-only verification use the frontend specialist directly. Keep planning requests at the test design stage.
+
 ## Gather inputs
 
 - Identify changed behavior and boundaries, risks, and invariants.

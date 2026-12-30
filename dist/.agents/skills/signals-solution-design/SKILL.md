@@ -57,6 +57,7 @@ Use the existing skills as focused architecture references:
 - `signals-project-onboarding` for existing Project Intelligence conventions; do not run onboarding or write **.signals/project/** unless separately requested.
 - `signals-business-process`, `signals-api-process`, `signals-distributed-process`, and `signals-recurring-process` for process-family decisions.
 - `signals-data-access`, `signals-external-integration`, `signals-validation`, and `signals-authorization` for their boundaries.
+- [Frontend solution design](../signals-frontend-solution-design/SKILL.md) for affected UI, state and client boundaries. Incorporate its decisions into this design under the same BR identifiers. Keep one input check, flow, task list and validation plan.
 - `signals-testing` for the validation strategy.
 - `signals-implement-feature` only as the downstream implementation handoff boundary; do not execute its implementation steps.
 - `signals-code-review` as a final design-quality lens.

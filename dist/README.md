@@ -36,7 +36,11 @@ If the target already has a root `AGENTS.md` or `README.md`, merge deliberately 
 
 ## Normal developer usage
 
-Open the target project root in Codex. Codex reads `AGENTS.md`; developers normally only need to provide the development task and acceptance criteria. The entry point tells Codex to search the current project, select the relevant Signals guidance and Skills, implement tests, run the build/tests, and self-review.
+Open the target project root in Codex. Give the task, acceptance criteria and scope. The agent uses `AGENTS.md` to select the requested stage. Start with clarification when decisions remain open. Onboard persistently only when requested.
+
+- **Frontend only.** Use [frontend solution design](.agents/skills/signals-frontend-solution-design/SKILL.md) for focused plans, [frontend implementation](.agents/skills/signals-frontend-implement-feature/SKILL.md) for changes, [frontend verification](.agents/skills/signals-frontend-verification/SKILL.md) for checks and [frontend review](.agents/skills/signals-frontend-code-review/SKILL.md) for findings.
+- **Backend only.** Use [solution design](.agents/skills/signals-solution-design/SKILL.md), [feature implementation](.agents/skills/signals-implement-feature/SKILL.md) or a narrower specialist, [testing](.agents/skills/signals-testing/SKILL.md) and [code review](.agents/skills/signals-code-review/SKILL.md) as applicable.
+- **Combined.** General skills coordinate the frontend and server contributions to one design, contract, verification plan and review. Keep client and server evidence distinct.
 
 See [PROMPT-EXAMPLES.md](PROMPT-EXAMPLES.md) for practical prompts.
 
@@ -47,6 +51,10 @@ Use the [`signals-requirement-analysis-and-clarification`](.agents/skills/signal
 ## Consuming an API from the frontend
 
 Use [frontend API consumption](.agents/skills/signals-frontend-api-consumption/SKILL.md) for handwritten and generated clients. Trace the request, session policy and visible result before deciding whether the caller, client or server needs to change.
+
+## Planning frontend changes
+
+Use [frontend solution design](.agents/skills/signals-frontend-solution-design/SKILL.md) to map clarified criteria to existing components, state, client contracts, tasks and verification. For a combined solution, contribute to the parent design under the original requirements.
 
 ## Designing frontend interactions
 

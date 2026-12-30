@@ -32,7 +32,7 @@ Start with the [frontend workflow](../../../.signals/docs/frontend/workflow.md),
 | Design one control, dialog or state | Describe it in the existing host. Include surrounding behavior only where the action changes it. |
 | Design a screen or journey | Map entry, choices, transitions, recovery and exit. Include a layout sketch when it clarifies hierarchy or responsive changes. |
 | Resolve uncertain business behavior | Use [requirement clarification](../signals-requirement-analysis-and-clarification/SKILL.md) for material policy questions. Keep unresolved actions conditional. |
-| Contribute to a technical solution design | Follow [solution design](../signals-solution-design/SKILL.md) for the parent inputs and output. Contribute the UI decisions under the existing requirement IDs in one deliverable. |
+| Contribute to a technical solution design | Pass UI decisions to [frontend solution design](../signals-frontend-solution-design/SKILL.md). For a formal or combined design follow [solution design](../signals-solution-design/SKILL.md) for the parent inputs and output. Preserve the existing requirement IDs in one deliverable. |
 
 ## Choose the relevant guidance
 

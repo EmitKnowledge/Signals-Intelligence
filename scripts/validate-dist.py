@@ -40,6 +40,14 @@ REQUIRED_PATHS = (
     ".agents/skills/signals-frontend-api-consumption/agents/openai.yaml",
     ".agents/skills/signals-frontend-api-consumption/references/client-selection.md",
     ".agents/skills/signals-frontend-api-consumption/references/outcomes-and-tests.md",
+    ".agents/skills/signals-frontend-implement-feature/SKILL.md",
+    ".agents/skills/signals-frontend-implement-feature/agents/openai.yaml",
+    ".agents/skills/signals-frontend-implement-feature/references/lifecycle-and-regressions.md",
+    ".agents/skills/signals-frontend-implement-feature/references/release-compatibility.md",
+    ".agents/skills/signals-frontend-solution-design/SKILL.md",
+    ".agents/skills/signals-frontend-solution-design/agents/openai.yaml",
+    ".agents/skills/signals-frontend-solution-design/references/boundary-decisions.md",
+    ".agents/skills/signals-frontend-solution-design/references/design-handoff.md",
     ".agents/skills/signals-frontend-ui-design/SKILL.md",
     ".agents/skills/signals-frontend-ui-design/agents/openai.yaml",
     ".agents/skills/signals-frontend-ui-design/references/interactions.md",
@@ -86,6 +94,8 @@ REQUIRED_PATHS = (
 
 EXPECTED_SKILLS = {
     "signals-frontend-api-consumption",
+    "signals-frontend-implement-feature",
+    "signals-frontend-solution-design",
     "signals-frontend-ui-design",
     "signals-frontend-verification",
     "signals-frontend-code-review",

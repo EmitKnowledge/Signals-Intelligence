@@ -28,6 +28,18 @@ Use $signals-backend-onboarding to refresh only the backend notes. Verify API an
 Use $signals-frontend-api-consumption to trace a save that times out. Check the existing client, interceptors and server repeat policy. Explain whether recovery can repeat the effect. Inspect only.
 ```
 
+## Implement a frontend change
+
+```text
+Use $signals-frontend-implement-feature to fix stale detail responses when switching records. Preserve the public API, use the existing view owner and demonstrate late success, late failure and cleanup on close.
+```
+
+## Plan a frontend change
+
+```text
+Use $signals-frontend-solution-design for a focused technical plan. AC-1 Search results must match the latest selection. AC-2 An earlier failure must not replace those results. Trace the existing request owner, propose tasks and plan regression checks. Leave files unchanged.
+```
+
 ## Design a frontend interaction
 
 ```text

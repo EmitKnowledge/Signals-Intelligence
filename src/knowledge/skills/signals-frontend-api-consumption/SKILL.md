@@ -55,6 +55,8 @@ Before relying on Signals runtime behavior, apply the [version gate](../../docs/
 
 ## Test
 
+Use [frontend verification](../signals-frontend-verification/SKILL.md) for affected client behavior. If the task already has a verification owner, contribute the mapping and recovery cases to its plan once.
+
 Choose checks for the changed boundary. Assert final serialized values and request counts, then exercise state transitions through the UI. For a changed public contract pair frontend tests with real host dispatch using approved test data. Consult [Signals testing](../signals-testing/SKILL.md) for server proof. Run generation or mutating tests only in authorized implementation or test scope.
 
 ## Verify completion

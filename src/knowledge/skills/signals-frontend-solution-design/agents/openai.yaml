@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Solution Design"
+  short_description: "Plan evidence-backed frontend changes and verification"
+  default_prompt: "Use $signals-frontend-solution-design to trace the agreed requirements through the existing frontend, define the smallest technical changes and map tasks to evidence and verification. Keep the application unchanged."

@@ -78,7 +78,9 @@ Use $signals-testing to add boundary-aligned tests for the CreateCustomer featur
 | `$signals-code-review` | Perform a risk-ranked review of correctness, architecture, security, reliability, compatibility, and coverage. |
 | `$signals-frontend-code-review` | Review frontend behavior, accessibility and API compatibility. Separate actionable regressions from verification gaps. |
 | `$signals-frontend-api-consumption` | Trace or change handwritten and generated API calls, request mapping, structured faults and recovery. |
+| `$signals-frontend-solution-design` | Trace clarified requirements to frontend ownership, contracts, technical changes, tasks and verification. |
 | `$signals-frontend-ui-design` | Propose accessible screens and interactions using existing components, themes and recovery patterns. |
+| `$signals-frontend-implement-feature` | Implement scoped UI changes with existing owners, lifecycle safeguards and regression checks. |
 | `$signals-frontend-verification` | Plan, run and diagnose frontend tests. Distinguish UI behavior, connected operations and published assets. |
 
 ### Specialist skills
@@ -98,31 +100,25 @@ Each skill lives under [`src/knowledge/skills/`](src/knowledge/skills/) and link
 
 ## Skill chaining
 
-Skills are intentionally composable. Lifecycle skills control the stage of work; specialist skills contribute focused rules for the affected boundaries.
+Skills are composable. Start at the requested stage and select specialists for the affected boundaries. Onboarding and clarification are conditional.
 
 ```mermaid
 flowchart LR
-    A["Onboard existing project"] --> B["Clarify requirement"]
+    A["Onboard when requested"] -.-> B["Clarify when needed"]
     B --> C["Create solution design"]
     C --> D["Implement feature"]
     D --> E["Test changed boundaries"]
     E --> F["Review final change"]
 
-    S["Specialist skills"] -. "API, Core, auth, validation,<br/>data, integrations, distributed, recurring" .-> C
+    S["Frontend and server specialists"] -.-> C
     S -.-> D
     S -.-> E
+    S -.-> F
 ```
 
-The standard workflow for an established application is:
-
-```text
-$signals-project-onboarding
-    -> $signals-requirement-analysis-and-clarification
-    -> $signals-solution-design
-    -> $signals-implement-feature + relevant specialist skills
-    -> $signals-testing
-    -> $signals-code-review
-```
+- **Frontend only.** Use `$signals-frontend-solution-design` for a focused technical plan, `$signals-frontend-implement-feature` for implementation, `$signals-frontend-verification` for tests and `$signals-frontend-code-review` for review.
+- **Backend only.** Use `$signals-solution-design`, `$signals-implement-feature` or the appropriate narrower specialist, `$signals-testing` and `$signals-code-review` for the requested stages.
+- **Combined.** The general skills coordinate frontend and server specialists under one design, shared contract, validation plan and consolidated review. See the [workflow matrix](SIGNALS-SKILLS-USAGE.md#workflow-selection).
 
 Common variations:
 

@@ -11,6 +11,8 @@ Orchestrate a minimal, production-ready Signals feature slice while loading only
 
 ## Gather inputs
 
+For an affected UI, coordinate the [frontend implementation](../signals-frontend-implement-feature/SKILL.md) against the same criteria. Match changed public contracts with [frontend API consumption](../signals-frontend-api-consumption/SKILL.md) where the client is affected. Keep one plan, assign each change once and combine verification results. For a frontend-only change use the frontend specialist directly. Skip frontend work for unrelated server changes.
+
 - Identify the target application and Signals version.
 - Identify the requested behavior and entry trigger.
 - Identify known actors and tenants, invariants, expected outcomes, and compatibility constraints.

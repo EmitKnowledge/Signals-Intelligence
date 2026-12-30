@@ -20,7 +20,7 @@ Follow this lifecycle:
 - Never invent business rules, silently resolve contradictions, or present an inference as confirmed.
 - Accept structured tickets and informal prose without asking the user to reformat the input.
 - Continue clarification across turns until no blocking question remains. Preserve prior answers and do not repeat resolved questions.
-- When ready, hand the clarified requirement to [`signals-solution-design`](../signals-solution-design/SKILL.md) if the user requests the next phase. Do not perform that phase here.
+- When ready, identify the appropriate design handoff below. Clarification alone ends with the agreed behavior. Continue into design only when the user requests that stage.
 
 ## Parse and decompose the requirement
 
@@ -109,4 +109,15 @@ Explain the status and list remaining blocking decisions. Continue until the fol
 - major technical constraints and compatibility effects;
 - contradictions.
 
-When no blocking questions remain, stop. Do not implement or produce an implementation plan. Return `READY FOR IMPLEMENTATION PLANNING` and a concise `Clarified Requirement` suitable as direct input to [`signals-solution-design`](../signals-solution-design/SKILL.md).
+When no blocking questions remain, return `READY FOR IMPLEMENTATION PLANNING` and a concise `Clarified Requirement`. Preserve ticket details, original requirement IDs, approved decisions, exclusions and evidence. Keep assumptions separate. Do not implement or produce a plan during clarification.
+
+## Select the design handoff
+
+| Requested next stage | Destination |
+|---|---|
+| Interaction or appearance only | [Frontend UI design](../signals-frontend-ui-design/SKILL.md) for the affected controls and states. |
+| Focused frontend technical plan | [Frontend solution design](../signals-frontend-solution-design/SKILL.md) with the agreed criteria and relevant frontend source. No formal ticket format is needed. Identify unavailable server evidence separately. |
+| Backend or formal Signals design | [Signals solution design](../signals-solution-design/SKILL.md) with its required ticket details and numbered business requirements. |
+| Combined frontend and server plan | Signals solution design owns one document. Frontend solution design contributes under the same identifiers. Apply the formal input check once. |
+
+Reuse material already supplied across turns. Request only genuinely missing inputs for the selected stage. A client calling an unchanged public operation does not by itself require a combined design.

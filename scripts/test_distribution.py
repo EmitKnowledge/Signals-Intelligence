@@ -9,7 +9,8 @@ import unittest
 
 SCRIPTS = Path(__file__).resolve().parent
 DIST = SCRIPTS.parent / "dist"
-VALIDATE = runpy.run_path(str(SCRIPTS / "validate-dist.py"))["validate_package"]
+VALIDATOR = runpy.run_path(str(SCRIPTS / "validate-dist.py"))
+VALIDATE = VALIDATOR["validate_package"]
 BOOTSTRAP = runpy.run_path(str(
     DIST / ".agents/skills/signals-bootstrap-project/scripts/bootstrap_from_boilerplate.py"
 ))
@@ -46,11 +47,43 @@ class DistributionTests(unittest.TestCase):
         BOOTSTRAP["merge_staging"](staging, self.package, True)
         self.assertEqual(note.read_text(), "existing")
 
+    def test_installed_frontend_handoffs(self):
+        # Link integrity alone cannot detect a deleted handoff.
+        skills = self.package / ".agents/skills"
+
+        def targets(source):
+            links = VALIDATOR["MARKDOWN_LINK"].finditer(source.read_text(encoding="utf-8"))
+            return {
+                VALIDATOR["local_target"](self.package, source, link["target"])[0]
+                for link in links if "SKILL.md" in link["target"]
+            }
+
+        routes = targets(self.package / "AGENTS.md")
+        for general, frontend in (
+            ("project-onboarding", "onboarding"),
+            ("requirement-analysis-and-clarification", "solution-design"),
+            ("solution-design", "solution-design"),
+            ("implement-feature", "implement-feature"),
+            ("api-process", "api-consumption"),
+            ("testing", "verification"),
+            ("code-review", "code-review"),
+        ):
+            with self.subTest(general=general, frontend=frontend):
+                owner = skills / f"signals-{general}" / "SKILL.md"
+                specialist = skills / f"signals-frontend-{frontend}" / "SKILL.md"
+                self.assertIn(specialist.resolve(), routes)
+                self.assertIn(specialist.resolve(), targets(owner))
+                self.assertIn(owner.resolve(), targets(specialist))
+
     def test_empty_documentation(self):
         for relative in (
             ".signals/docs/frontend/state-management.md",
             ".signals/docs/frontend/ui-design.md",
             ".signals/docs/frontend/ui-consistency.md",
+            ".agents/skills/signals-frontend-implement-feature/references/lifecycle-and-regressions.md",
+            ".agents/skills/signals-frontend-implement-feature/references/release-compatibility.md",
+            ".agents/skills/signals-frontend-solution-design/references/boundary-decisions.md",
+            ".agents/skills/signals-frontend-solution-design/references/design-handoff.md",
             ".agents/skills/signals-frontend-ui-design/references/data-intensive-interfaces.md",
             ".agents/skills/signals-frontend-ui-design/references/complex-user-journeys.md",
             ".agents/skills/signals-frontend-ui-design/references/layout-and-visual-hierarchy.md",

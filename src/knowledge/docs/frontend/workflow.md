@@ -13,8 +13,8 @@ Start with the requested user action and its normal entry point. Identify the pa
 | Clarify behavior | Investigate what users can do today and which decisions remain open. Use Signals requirement clarification before proposing a design. |
 | Audit UI consistency | Use `signals-frontend-ui-design` and [UI consistency](ui-consistency.md). Compare equivalent screens, identify exceptions and report gaps without editing the application. |
 | Design a screen or interaction | Use `signals-frontend-ui-design` and [UI design guidance](ui-design.md). Reuse approved components and describe relevant states, focus, layout and recovery. |
-| Design a change | Map agreed criteria to interactions, state, contracts and tests. Distinguish proposals from approved behavior. Return the design without editing the application. |
-| Implement a feature or fix | Reproduce the affected behavior where feasible. Search adjacent features, make the smallest coherent change and apply the [guardrails](guardrails.md). |
+| Design a technical change | Use `signals-frontend-solution-design` to map agreed criteria to evidence, interactions, state, contracts, tasks and tests. For a formal or combined design, contribute to one `signals-solution-design` document. Leave the application unchanged. |
+| Implement a feature or fix | Use `signals-frontend-implement-feature` and apply the [guardrails](guardrails.md). For combined changes, `signals-implement-feature` coordinates both sides. Share criteria and the contract without repeating work. |
 | Verify behavior | Use `signals-frontend-verification` and the [verification guide](verification.md) to select checks by risk. Separate observed failures from missing evidence. Verification alone does not authorize fixing defects. |
 | Plan or execute a migration | Establish the requested mode and affected routes. Compare current behavior, target owners, coexistence and rollback. A planning request stops before conversion. |
 

@@ -9,7 +9,7 @@
 | `MANIFEST.md` | Package contents and purpose. |
 | `.agents/skills/` | Reusable procedural workflows for requirement analysis and clarification, read-only onboarding, evidence-backed solution design, Boilerplate-based project bootstrap, implementation, process families, validation, authorization, data access, external integrations, testing, and review. |
 | `.signals/docs/framework/` | Self-contained Signals framework behavior needed for normal application development. |
-| `.signals/docs/frontend/` | [Frontend workflow](../docs/frontend/workflow.md) and [guardrails](../docs/frontend/guardrails.md) for [UI design](../skills/signals-frontend-ui-design/SKILL.md), [code review](../skills/signals-frontend-code-review/SKILL.md), [API consumption](../skills/signals-frontend-api-consumption/SKILL.md) and [verification](../skills/signals-frontend-verification/SKILL.md). |
+| `.signals/docs/frontend/` | [Frontend workflow](../docs/frontend/workflow.md) and [guardrails](../docs/frontend/guardrails.md) for [UI design](../skills/signals-frontend-ui-design/SKILL.md), [technical design](../skills/signals-frontend-solution-design/SKILL.md), [code review](../skills/signals-frontend-code-review/SKILL.md), [API consumption](../skills/signals-frontend-api-consumption/SKILL.md) and [verification](../skills/signals-frontend-verification/SKILL.md). |
 | `.signals/docs/architecture/` | Canonical solution structure, dependency, placement, startup, compatibility, reliability, naming, and testing rules. |
 | `.signals/docs/agent/` | Decision tree, implementation workflow, search-before-create policy, anti-patterns, precedence, and definition of done. |
 | `.signals/docs/patterns/` | Approved canonical and acceptable implementation pattern cards. |

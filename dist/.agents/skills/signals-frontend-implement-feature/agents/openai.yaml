@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Feature Implementation"
+  short_description: "Implement and verify scoped frontend features and fixes"
+  default_prompt: "Use $signals-frontend-implement-feature to trace the existing interaction, implement the agreed frontend change with existing components and owners, and verify success, recovery and regression behavior."

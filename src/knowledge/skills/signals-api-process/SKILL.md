@@ -9,6 +9,8 @@ description: Create, expose, modify, diagnose, or review Signals HTTP endpoints 
 
 Build a stable Web transport adapter that protects the trust boundary and delegates reusable behavior to Core.
 
+When a frontend consumes the affected operation, use [frontend API consumption](../signals-frontend-api-consumption/SKILL.md) to compare the serialized request, identity, response and faults with the public contract. Establish compatibility and rollout order for existing clients. Keep endpoint policy here and client behavior with its owner. Report unavailable callers or out-of-scope changes as dependencies. Do not regenerate clients or expand write scope through this handoff.
+
 ## Gather inputs
 
 - Identify the public route and contract and whether the operation is a read or command.
